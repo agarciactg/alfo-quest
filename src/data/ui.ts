@@ -1,6 +1,8 @@
 // Etiquetas de interfaz del HUD y de los overlays (referencia: HUD y OVERLAYS).
 
 export const hudUi = {
+  avatarAlt: "Andrés",
+  homeAnchor: "nivel-00",
   worldPrefix: "MUNDO",
   progressAria: "Progreso de la aventura",
   achievementsAria: "Ver logros",

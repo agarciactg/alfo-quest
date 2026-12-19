@@ -75,6 +75,10 @@
     overflow-x: clip;
   }
   a { color: var(--color-gold); }
+  /* Las anclas de los mundos no quedan tapadas por el HUD fijo. */
+  [data-world] { scroll-margin-top: var(--hud-h, 72px); }
+  /* Ventanas modales (<dialog>): sin estilos de agente de usuario. */
+  dialog.pixel-dialog { border: 0; color: inherit; }
   a:hover { color: #fff1a8; }
   :focus-visible { outline: 4px solid var(--color-cyan); outline-offset: 2px; }
 }

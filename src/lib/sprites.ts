@@ -57,7 +57,7 @@ export const SHEETS = {
 export type SheetName = keyof typeof SHEETS;
 
 /** Solo múltiplos enteros (CLAUDE.md §5). */
-export type SpriteScale = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12;
+export type SpriteScale = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 13;
 
 export const spriteSrc = (name: SpriteName) => `/sprites/${name}.png`;
 export const sheetSrc = (name: SheetName) => `/sprites/sheets/${name}.png`;

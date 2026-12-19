@@ -19,18 +19,20 @@ export interface WorldMeta {
   dividerColor: string | null;
   /** Párrafo introductorio bajo el título (null si el mundo no lo tiene). */
   intro: string | null;
+  /** Fondo de la sección (CSS `background`), de la referencia. */
+  background: string;
 }
 
 export const worlds: readonly WorldMeta[] = [
-  { index: 0, num: "00", anchor: "nivel-00", name: "PRESS START", menuLabel: "Press Start", segColor: "#ffd23f", kickerColor: "#9fd8ff", dividerColor: "#ffd23f", intro: null },
-  { index: 1, num: "01", anchor: "nivel-01", name: "THE CREATOR", menuLabel: "The Creator", segColor: "#3fd0ff", kickerColor: "#3fd0ff", dividerColor: "#3fd0ff", intro: "Mi base de operaciones: donde programo, estudio y convierto ideas en software." },
-  { index: 2, num: "02", anchor: "nivel-02", name: "KNOWLEDGE UNLOCKED", menuLabel: "Knowledge Unlocked", segColor: "#ff8fbd", kickerColor: "#ff8fbd", dividerColor: "#ffc400", intro: "Mi inventario: lo que he aprendido y las herramientas que uso. Abre cada objeto. Los cofres cerrados esperan nuevas habilidades." },
-  { index: 3, num: "03", anchor: "nivel-03", name: "THE RIDER", menuLabel: "The Rider", segColor: "#ffc400", kickerColor: "#ffc400", dividerColor: "#e8412c", intro: "Mi moto amarilla y yo. Rodar es mi forma de sentir libertad: carreteras largas, curvas, montañas y lugares nuevos." },
-  { index: 4, num: "04", anchor: "nivel-04", name: "THE CHALLENGER", menuLabel: "The Challenger", segColor: "#e8412c", kickerColor: "#ff7a59", dividerColor: "#12c7c0", intro: "Correr me enseñó disciplina, constancia y superación. Cada kilómetro entrenado se convierte en una medalla." },
-  { index: 5, num: "05", anchor: "nivel-05", name: "THE WATER WORLD", menuLabel: "The Water World", segColor: "#12c7c0", kickerColor: "#e6fbff", dividerColor: "#f7f3e3", intro: "En el agua encuentro calma y disciplina. Brazada a brazada, también es un deporte que me apasiona." },
-  { index: 6, num: "06", anchor: "nivel-06", name: "THE WORLD TRAVELER", menuLabel: "The World Traveler", segColor: "#f7f3e3", kickerColor: "#9fd8ff", dividerColor: "#3cbf4a", intro: "Me encanta conocer lugares lejanos. Cuando el destino queda muy lejos para la moto, tomo un avión." },
-  { index: 7, num: "07", anchor: "nivel-07", name: "MY PROJECTS", menuLabel: "My Projects", segColor: "#3cbf4a", kickerColor: "#3cbf4a", dividerColor: "#ff8a4c", intro: "Misiones full stack publicadas en mi GitHub. Selecciona una para ver qué resuelve, sus funciones, el stack y el código." },
-  { index: 8, num: "08", anchor: "nivel-08", name: "THE NEXT LEVEL", menuLabel: "The Next Level", segColor: "#ff8a4c", kickerColor: "#fff1a8", dividerColor: null, intro: null },
+  { index: 0, num: "00", anchor: "nivel-00", name: "PRESS START", menuLabel: "Press Start", segColor: "#ffd23f", kickerColor: "#9fd8ff", dividerColor: "#ffd23f", intro: null, background: "#ffc83a" },
+  { index: 1, num: "01", anchor: "nivel-01", name: "THE CREATOR", menuLabel: "The Creator", segColor: "#3fd0ff", kickerColor: "#3fd0ff", dividerColor: "#3fd0ff", intro: "Mi base de operaciones: donde programo, estudio y convierto ideas en software.", background: "#1c2550" },
+  { index: 2, num: "02", anchor: "nivel-02", name: "KNOWLEDGE UNLOCKED", menuLabel: "Knowledge Unlocked", segColor: "#ff8fbd", kickerColor: "#ff8fbd", dividerColor: "#ffc400", intro: "Mi inventario: lo que he aprendido y las herramientas que uso. Abre cada objeto. Los cofres cerrados esperan nuevas habilidades.", background: "linear-gradient(#1a0f3a, #2b1660 60%, #1a0f3a)" },
+  { index: 3, num: "03", anchor: "nivel-03", name: "THE RIDER", menuLabel: "The Rider", segColor: "#ffc400", kickerColor: "#ffc400", dividerColor: "#e8412c", intro: "Mi moto amarilla y yo. Rodar es mi forma de sentir libertad: carreteras largas, curvas, montañas y lugares nuevos.", background: "#0d2a20" },
+  { index: 4, num: "04", anchor: "nivel-04", name: "THE CHALLENGER", menuLabel: "The Challenger", segColor: "#e8412c", kickerColor: "#ff7a59", dividerColor: "#12c7c0", intro: "Correr me enseñó disciplina, constancia y superación. Cada kilómetro entrenado se convierte en una medalla.", background: "#2a0f14" },
+  { index: 5, num: "05", anchor: "nivel-05", name: "THE WATER WORLD", menuLabel: "The Water World", segColor: "#12c7c0", kickerColor: "#e6fbff", dividerColor: "#f7f3e3", intro: "En el agua encuentro calma y disciplina. Brazada a brazada, también es un deporte que me apasiona.", background: "linear-gradient(#0aa7c4 0, #0b7fb0 20%, #0a4f8a 55%, #08254f 100%)" },
+  { index: 6, num: "06", anchor: "nivel-06", name: "THE WORLD TRAVELER", menuLabel: "The World Traveler", segColor: "#f7f3e3", kickerColor: "#9fd8ff", dividerColor: "#3cbf4a", intro: "Me encanta conocer lugares lejanos. Cuando el destino queda muy lejos para la moto, tomo un avión.", background: "#13224a" },
+  { index: 7, num: "07", anchor: "nivel-07", name: "MY PROJECTS", menuLabel: "My Projects", segColor: "#3cbf4a", kickerColor: "#3cbf4a", dividerColor: "#ff8a4c", intro: "Misiones full stack publicadas en mi GitHub. Selecciona una para ver qué resuelve, sus funciones, el stack y el código.", background: "repeating-linear-gradient(0deg, rgba(60,191,74,.07) 0 2px, transparent 2px 32px), repeating-linear-gradient(90deg, rgba(60,191,74,.07) 0 2px, transparent 2px 32px), #0b1a14" },
+  { index: 8, num: "08", anchor: "nivel-08", name: "THE NEXT LEVEL", menuLabel: "The Next Level", segColor: "#ff8a4c", kickerColor: "#fff1a8", dividerColor: null, intro: null, background: "linear-gradient(#0a1438 0 18%, #2a2a7a 18% 34%, #7a3a8a 34% 46%, #e0586a 46% 56%, #ff8a4c 56% 66%, #ffd06a 66% 100%)" },
 ];
 
 export const WORLD_COUNT = worlds.length;
@@ -55,6 +57,7 @@ export const startWorld = {
     { label: "CONTACTO", anchor: "nivel-08" },
   ],
   cvLabel: "▼ CV PDF",
+  heroAlt: "Andrés en pixel art, sonriendo con audífonos al cuello, en la playa al atardecer",
 } as const;
 
 /* ---------------------------------------------------------------
