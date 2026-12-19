@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* =========================================================
+   Tokens de diseño (CLAUDE.md §4). Sin border-radius: estética pixel.
+   ========================================================= */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #070d1f;
+  --color-panel: #0e1530;
+  --color-cream: #f7f3e3;
+  --color-muted: #c9d0ee;
+  --color-muted-2: #b8c0e0;
+  --color-gold: #ffd23f;
+  --color-red: #e8412c;
+  --color-blue: #1f6fe0;
+  --color-cyan: #3fd0ff;
+  --color-pink: #ff3d8b;
+  --color-green: #3cbf4a;
+  --color-moto: #ffc400;
+  --color-water: #12c7c0;
+  --color-orange: #ff8a4c;
+  --color-sky: #9fd8ff;
+  --color-off: #8a96b8;
+  --color-line: #3a4a7a;
+
+  --font-pixel: var(--font-press-start), ui-monospace, monospace;
+  --font-title: var(--font-pixelify), system-ui, sans-serif;
+  --font-body: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+
+  --shadow-hard: 6px 6px 0 #000;
+  --shadow-hard-sm: 3px 3px 0 #000;
+  --shadow-hard-lg: 8px 8px 0 #000;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================================================
+   Animaciones aprobadas (referencia-juego.dc.html, <helmet><style>)
+   ========================================================= */
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes rise { from { transform: translateY(0); } to { transform: translateY(-640px); } }
+@keyframes swimx { from { transform: translateX(-160px); } to { transform: translateX(1500px); } }
+@keyframes sway { 0%, 100% { transform: skewX(-8deg); } 50% { transform: skewX(8deg); } }
+@keyframes spin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.15); } }
+@keyframes fa { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes fb { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes fall { from { transform: translateY(-30px) rotate(0); } to { transform: translateY(520px) rotate(360deg); } }
+@keyframes steam { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-26px); opacity: 0; } }
+@keyframes rays { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.34; } }
+@keyframes pop { from { transform: scale(0.7); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+@keyframes dusk { 0%, 100% { filter: none; } 50% { filter: hue-rotate(-28deg) saturate(1.35) brightness(0.9); } }
+@keyframes runx { from { transform: translateX(-10%); } to { transform: translateX(70vw); } }
+@keyframes road { from { background-position: 0 0; } to { background-position: -120px 0; } }
+@keyframes wipe { from { background-position: 0 0; } to { background-position: 64px 0; } }
+/* Spritesheets: recorre los frames en horizontal con steps(n). */
+@keyframes sprite-play { from { background-position: 0 0; } to { background-position: calc(var(--sheet-w) * -1) 0; } }
+
+/* =========================================================
+   Base
+   ========================================================= */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    -webkit-text-size-adjust: 100%;
   }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    /* Nunca scroll horizontal. */
+    overflow-x: clip;
+  }
+  a { color: var(--color-gold); }
+  a:hover { color: #fff1a8; }
+  :focus-visible { outline: 4px solid var(--color-cyan); outline-offset: 2px; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* =========================================================
+   Componentes
+   ========================================================= */
+@layer components {
+  /* Botón pixel (.btn de la referencia). */
+  .pixel-btn {
+    font-family: var(--font-pixel);
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--btn-shadow, 3px 3px 0 #000);
+  }
+  .pixel-btn:hover { filter: brightness(1.15); }
+  .pixel-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+
+  .pixelated { image-rendering: pixelated; }
+
+  .sprite-sheet {
+    display: inline-block;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    animation: sprite-play var(--sprite-dur) steps(var(--frames)) infinite;
+  }
+
+  .world-divider {
+    height: 40px;
+    border-block: 4px solid #000;
+    background: repeating-linear-gradient(90deg, #000 0 16px, var(--divider-color) 16px 32px);
+    animation: wipe 1.2s linear infinite;
+  }
+
+  /* Alternancia de dos frames (fa/fb) de la referencia. */
+  .fa { animation: fa 0.42s steps(1) infinite; }
+  .fb { animation: fb 0.42s steps(1) infinite; }
+}
+
+/* Ajustes móviles de la referencia (≤760 px). */
+@media (max-width: 760px) {
+  .hide-sm { display: none !important; }
+  .code-sm { font-size: 8px !important; padding: 8px !important; }
+  .tower-sm { transform: scale(0.62); transform-origin: bottom left; }
+  .arch-sm { width: 120px !important; right: 4% !important; }
+  .plane-sm { transform: scale(0.62); transform-origin: bottom left; }
+  .hud-sm { padding: 8px 12px !important; gap: 8px 12px !important; }
+  .sit-sm { transform: scale(0.7); transform-origin: bottom center; }
+  .sun-pos, .refl-pos { left: 50% !important; }
+  .palm-sm { transform: scale(0.6); transform-origin: bottom left; }
+}
+
+/* Movimiento reducido: todo en su estado final. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fb { display: none !important; }
 }
