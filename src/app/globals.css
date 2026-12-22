@@ -139,4 +139,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .fb { display: none !important; }
+  /* Efectos que solo tienen sentido en movimiento (confeti, etc.). */
+  .motion-only { display: none !important; }
 }

@@ -137,15 +137,20 @@ export const challengerWorld = {
   againLabel: "↺ CORRER OTRA VEZ",
   finishSign: "META",
   finishBanner: "¡FINISH LINE!",
+  towerAlt: "Torre del Reloj de Cartagena en pixel art",
+  runnerAlt: "Andrés corriendo con camiseta de carrera y dorsal",
+  celebrateAlt: "Andrés celebrando en la meta con los brazos arriba",
   medals: [
     {
       sprite: "medal",
+      alt: "Medalla de bronce de 21 kilómetros",
       badge: "★ LOGRO DESBLOQUEADO",
       title: "21K · Media Maratón del Mar",
       detail: "Cartagena · 2026 · Dorsal 887 · Meta frente a la Torre del Reloj",
     },
     {
       sprite: "medal_g",
+      alt: "Medalla dorada de 5 kilómetros",
       badge: "★ LOGRO DESBLOQUEADO",
       title: "5K · Carrera 2026",
       detail: "Cartagena · 2026 · Medalla de finisher",

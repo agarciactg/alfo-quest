@@ -40,3 +40,24 @@ export function starField(seed: number, count: number, maxTopPct = 100): Star[] 
     return { left: `${left}%`, top: `${top}%`, size, color, animation: `twinkle ${dur}s steps(2) ${delay}s infinite` };
   });
 }
+
+export interface ConfettiPiece {
+  left: string;
+  color: string;
+  animation: string;
+}
+
+const CONFETTI_COLORS = ["#e8412c", "#1f6fe0", "#ff3d8b", "#ffffff", "#3cbf4a", "#ffd23f"] as const;
+
+/** Confeti de la meta (referencia: 8×8 px, `fall` lineal 1,7–3 s, retardo 0–1,2 s). */
+export function confetti(seed: number, count: number): ConfettiPiece[] {
+  const r = mulberry32(seed);
+  const round1 = (n: number) => Math.round(n * 10) / 10;
+  return Array.from({ length: count }, () => {
+    const left = round1(3 + r() * 95);
+    const color = CONFETTI_COLORS[Math.floor(r() * CONFETTI_COLORS.length)];
+    const dur = round1(1.7 + r() * 1.3);
+    const delay = round1(r() * 1.2);
+    return { left: `${left}%`, color, animation: `fall ${dur}s linear ${delay}s infinite` };
+  });
+}
