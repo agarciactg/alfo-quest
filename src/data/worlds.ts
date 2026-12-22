@@ -120,6 +120,8 @@ export const riderWorld = {
   motorOff: "APAGADO",
   modeLine: "MODO: LIBERTAD",
   signNewDestination: "NUEVO DESTINO ▸",
+  signTurn: "↱",
+  riderAlt: "Andrés con casco conduciendo su moto amarilla",
   cards: [
     { title: "LA MÁQUINA", text: "Una TVS Raider amarilla y negra: mi compañera de carretera." },
     { title: "LA MISIÓN", text: "Salir a la vía, tomar curvas entre montañas y descubrir lugares recorriendo carreteras." },

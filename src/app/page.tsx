@@ -7,6 +7,7 @@ import { WorldDivider } from "@/components/ui/WorldDivider";
 import { World00Start } from "@/components/worlds/World00Start";
 import { World01Creator } from "@/components/worlds/World01Creator";
 import { World02Knowledge } from "@/components/worlds/World02Knowledge";
+import { World03Rider } from "@/components/worlds/World03Rider";
 import { WorldPlaceholder } from "@/components/worlds/WorldPlaceholder";
 import { worlds } from "@/data/worlds";
 
@@ -15,6 +16,7 @@ const BUILT: Partial<Record<number, ComponentType>> = {
   0: World00Start,
   1: World01Creator,
   2: World02Knowledge,
+  3: World03Rider,
 };
 
 export default function Home() {
