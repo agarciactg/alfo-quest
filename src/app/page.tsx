@@ -1,24 +1,36 @@
-import { Fragment } from "react";
+import { Fragment, type ComponentType } from "react";
 import { AchievementsModal } from "@/components/hud/AchievementsModal";
 import { Hud } from "@/components/hud/Hud";
 import { PauseMenu } from "@/components/hud/PauseMenu";
 import { Toast } from "@/components/hud/Toast";
 import { WorldDivider } from "@/components/ui/WorldDivider";
 import { World00Start } from "@/components/worlds/World00Start";
+import { World01Creator } from "@/components/worlds/World01Creator";
+import { World02Knowledge } from "@/components/worlds/World02Knowledge";
 import { WorldPlaceholder } from "@/components/worlds/WorldPlaceholder";
 import { worlds } from "@/data/worlds";
+
+// Mundos ya construidos; el resto usa la sección provisional hasta su fase.
+const BUILT: Partial<Record<number, ComponentType>> = {
+  0: World00Start,
+  1: World01Creator,
+  2: World02Knowledge,
+};
 
 export default function Home() {
   return (
     <>
       <Hud />
       <main>
-        {worlds.map((w) => (
-          <Fragment key={w.num}>
-            {w.index === 0 ? <World00Start /> : <WorldPlaceholder world={w} />}
-            {w.dividerColor && <WorldDivider color={w.dividerColor} />}
-          </Fragment>
-        ))}
+        {worlds.map((w) => {
+          const World = BUILT[w.index];
+          return (
+            <Fragment key={w.num}>
+              {World ? <World /> : <WorldPlaceholder world={w} />}
+              {w.dividerColor && <WorldDivider color={w.dividerColor} />}
+            </Fragment>
+          );
+        })}
       </main>
       <PauseMenu />
       <AchievementsModal />

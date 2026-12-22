@@ -65,17 +65,18 @@ export const startWorld = {
    --------------------------------------------------------------- */
 export const creatorWorld = {
   signLines: ["LEVEL", "UP!"],
-  /** Código del monitor: [clave, valor-string] dentro de `const andres = {…}`. */
+  /** Código del monitor: `const andres = {…}`. Un array se pinta como [ "a", "b" ]. */
   code: {
     keyword: "const",
     variable: "andres",
     fields: [
-      { key: "rol", value: "\"Ing. Informático\"" },
-      { key: "base", value: "\"Cartagena, CO\"" },
-      { key: "foco", value: "[\"software\", \"IA\"]" },
-      { key: "modo", value: "\"aprender_siempre\"" },
-    ],
+      { key: "rol", value: "Ing. Informático" },
+      { key: "base", value: "Cartagena, CO" },
+      { key: "foco", value: ["software", "IA"] },
+      { key: "modo", value: "aprender_siempre" },
+    ] as ReadonlyArray<{ key: string; value: string | readonly string[] }>,
   },
+  codingAlt: "Andrés programando de espaldas frente a sus monitores",
   terminal: ["$ git status", "listo para el primer commit"],
   commitLabel: "▶ git commit",
   commitDoneLabel: "✓ COMMIT HECHO",
