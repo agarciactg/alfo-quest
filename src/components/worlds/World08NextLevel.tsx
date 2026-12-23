@@ -5,6 +5,7 @@ import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
 import { profile } from "@/data/profile";
 import { nextLevelWorld as nl, worlds } from "@/data/worlds";
+import { NEW_TAB_NOTE, isExternal, linkProps } from "@/lib/links";
 import { DAWN_MOUNTAINS, DAWN_STARS } from "@/lib/nextLevelScenery";
 import { ContactForm } from "./ContactForm";
 
@@ -91,11 +92,12 @@ export function World08NextLevel() {
           {LINKS.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              {...linkProps(l.href)}
               className="flex min-h-11 flex-wrap items-center justify-between gap-2.5 border-[3px] border-line p-3 text-base text-cream no-underline [overflow-wrap:anywhere] hover:border-sky"
             >
               <span className="font-pixel text-[10px] text-sky">{l.label}</span>
               {l.display}
+              {isExternal(l.href) && <span className="sr-only">{NEW_TAB_NOTE}</span>}
             </a>
           ))}
           <PixelButton href={profile.cv.href} download={profile.cv.fileName} tone="gold" size="md" shadow="lg" className="mt-1.5 p-4">

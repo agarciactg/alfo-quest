@@ -48,10 +48,10 @@ export function PauseMenu() {
         <PixelButton href={profile.cv.href} download={profile.cv.fileName} bg={pauseMenuUi.cvColor} size="xs" shadow="none">
           {pauseMenuUi.cvLabel}
         </PixelButton>
-        <PixelButton href={profile.contact.github.href} tone="cream" size="xs" shadow="none" target="_blank" rel="noopener noreferrer">
+        <PixelButton href={profile.contact.github.href} tone="cream" size="xs" shadow="none">
           {profile.contact.github.label}
         </PixelButton>
-        <PixelButton href={profile.contact.linkedin.href} tone="cream" size="xs" shadow="none" target="_blank" rel="noopener noreferrer">
+        <PixelButton href={profile.contact.linkedin.href} tone="cream" size="xs" shadow="none">
           {profile.contact.linkedin.label}
         </PixelButton>
       </div>

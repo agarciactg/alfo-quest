@@ -1,8 +1,9 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
+import { NEW_TAB_NOTE, isExternal, linkProps } from "@/lib/links";
 
 // Botón pixel: Press Start 2P, borde negro, sombra dura; en :active se mueve 3 px
 // y pierde la sombra (.pixel-btn en globals.css). Alto mínimo táctil de 44 px.
-// Con `href` se renderiza como <a>; si no, como <button>.
+// Con `href` se renderiza como <a> (los externos se abren en una pestaña nueva); si no, como <button>.
 
 export type PixelTone =
   | "gold"
@@ -82,9 +83,11 @@ export function PixelButton(props: PixelButtonProps) {
 
   if (typeof rest.href === "string") {
     const anchorProps = rest as Omit<AsLink, keyof CommonProps>;
+    const external = isExternal(rest.href);
     return (
-      <a {...anchorProps} className={cls} style={css}>
+      <a {...linkProps(rest.href)} {...anchorProps} className={cls} style={css}>
         {children}
+        {external && <span className="sr-only">{NEW_TAB_NOTE}</span>}
       </a>
     );
   }

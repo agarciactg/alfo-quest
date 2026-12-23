@@ -131,6 +131,12 @@ export const creatorWorld = {
 export const knowledgeWorld = {
   inventoryTitle: "INVENTARIO",
   selectedTitle: "OBJETO SELECCIONADO",
+  /** Interacción tipo menú de RPG (cursor, NEW, contador). */
+  newBadge: "NEW",
+  examinedLabel: "EXAMINADOS",
+  completeLabel: "¡INVENTARIO COMPLETO!",
+  controlsLabel: "TECLADO ▸",
+  controlsHint: "TAB PARA ENTRAR · ◀ ▶ ▲ ▼ PARA ELEGIR",
 } as const;
 
 /* ---------------------------------------------------------------
