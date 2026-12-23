@@ -1,5 +1,6 @@
 import { Fragment, type ComponentType } from "react";
 import { AchievementsModal } from "@/components/hud/AchievementsModal";
+import { BackToTop } from "@/components/hud/BackToTop";
 import { Hud } from "@/components/hud/Hud";
 import { PauseMenu } from "@/components/hud/PauseMenu";
 import { Toast } from "@/components/hud/Toast";
@@ -45,6 +46,7 @@ export default function Home() {
       </main>
       <PauseMenu />
       <AchievementsModal />
+      <BackToTop />
       <Toast />
     </>
   );

@@ -5,6 +5,7 @@ import { AnimatedSprite } from "@/components/ui/AnimatedSprite";
 import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
 import { startWorld as sw } from "@/data/worlds";
+import { canUseGameKey } from "@/lib/keyboard";
 
 // Campo de juego de la pantalla de inicio (mundo 00).
 // - Escritorio: ← → mueven a Andrés, ↑ salta; al golpear un bloque desde abajo,
@@ -34,9 +35,6 @@ const DEBRIS = [
   { dx: "-34px", dy: "40px", rot: "-140deg" },
   { dx: "34px", dy: "40px", rot: "140deg" },
 ] as const;
-
-const isTyping = (t: EventTarget | null) =>
-  t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
 
 interface StartPlayfieldProps {
   onCoins: (coins: number) => void;
@@ -174,8 +172,7 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
     const section = field.closest("section");
     if (section) io.observe(section);
 
-    const usable = (e: KeyboardEvent) =>
-      p.active && !e.altKey && !e.ctrlKey && !e.metaKey && !isTyping(e.target) && !document.querySelector("dialog[open]");
+    const usable = (e: KeyboardEvent) => p.active && canUseGameKey(e);
 
     const down = (e: KeyboardEvent) => {
       if (!usable(e)) return;

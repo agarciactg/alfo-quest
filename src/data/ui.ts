@@ -36,3 +36,9 @@ export const achievementsUi = {
   title: "LOGROS",
   closeLabel: "✕ CERRAR",
 } as const;
+
+export const backToTopUi = {
+  label: "▲ TOP",
+  aria: "Volver al inicio de la página",
+  anchor: "nivel-00",
+} as const;

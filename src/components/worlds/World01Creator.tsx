@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelPanel } from "@/components/ui/PixelPanel";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
 import { creatorWorld, worlds } from "@/data/worlds";
+import { canUseGameKey } from "@/lib/keyboard";
 import { starField } from "@/lib/scenery";
 
 // NIVEL 01 · THE CREATOR — habitación gamer (referencia: sección #nivel-01).
@@ -23,51 +24,129 @@ const SHELF_BOOKS = [
   [12, 34, "#3fd0ff"],
 ] as const;
 
-function CodeScreen() {
+/** Código del monitor como tramos de texto con color (para escribirlo letra a letra). */
+type Token = { t: string; c?: string };
+const TOKENS: Token[] = (() => {
   const { keyword, variable, fields } = creatorWorld.code;
-  const str = (v: string) => <span className="text-gold">&quot;{v}&quot;</span>;
+  const out: Token[] = [{ t: keyword, c: "text-pink" }, { t: ` ${variable} = {\n` }];
+  for (const f of fields) {
+    out.push({ t: `  ${f.key}: ` });
+    if (typeof f.value === "string") out.push({ t: `"${f.value}"`, c: "text-gold" });
+    else {
+      out.push({ t: "[" });
+      f.value.forEach((v, i) => {
+        if (i > 0) out.push({ t: ", " });
+        out.push({ t: `"${v}"`, c: "text-gold" });
+      });
+      out.push({ t: "]" });
+    }
+    out.push({ t: ",\n" });
+  }
+  out.push({ t: "};" });
+  return out;
+})();
+const CODE_LEN = TOKENS.reduce((n, tk) => n + tk.t.length, 0);
+const ty = creatorWorld.typing;
+
+interface CodeScreenProps {
+  typed: number;
+  onTap: () => void;
+}
+
+/** Los primeros `n` caracteres del código, conservando el color de cada tramo. */
+function visibleTokens(n: number): Token[] {
+  const out: Token[] = [];
+  let left = n;
+  for (const tk of TOKENS) {
+    if (left <= 0) break;
+    out.push({ t: tk.t.slice(0, left), c: tk.c });
+    left -= tk.t.length;
+  }
+  return out;
+}
+
+function CodeScreen({ typed, onTap }: CodeScreenProps) {
+  const parts = visibleTokens(typed);
+  const pct = Math.round((typed / CODE_LEN) * 100);
   return (
-    <div
-      className="code-sm box-border h-[168px] max-w-[300px] flex-[1_1_0] overflow-hidden px-3 py-2.5 font-mono text-xs leading-[1.55] whitespace-pre text-sky"
+    <button
+      type="button"
+      onClick={onTap}
+      aria-label={`${ty.screenLabel} (${pct} %)`}
+      className="code-sm relative box-border flex h-[168px] max-w-[300px] flex-[1_1_0] cursor-text flex-col items-start justify-start overflow-hidden px-3 py-2.5 text-left font-mono text-xs leading-[1.55] whitespace-pre text-sky"
       style={{ background: "#070d1f", border: "8px solid #1b1b22", boxShadow: "0 0 22px rgba(63,208,255,.35)" }}
     >
-      <span className="text-pink">{keyword}</span> {variable} = {"{\n"}
-      {fields.map((f) => (
-        <span key={f.key}>
-          {"  "}
-          {f.key}:{" "}
-          {typeof f.value === "string" ? (
-            str(f.value)
-          ) : (
-            <>
-              [
-              {f.value.map((v, i) => (
-                <span key={v}>
-                  {i > 0 && ", "}
-                  {str(v)}
-                </span>
-              ))}
-              ]
-            </>
-          )}
-          {",\n"}
+      <span aria-hidden="true" className="block w-full">
+        {parts.map((tk, i) => (
+          <span key={i} className={tk.c}>
+            {tk.t}
+          </span>
+        ))}
+        <span className="inline-block h-3.5 w-2 align-middle" style={{ background: "#3fd0ff", animation: "blink 1s steps(1) infinite" }} />
+      </span>
+      {typed === 0 && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center p-3 text-center font-pixel text-[9px] leading-[1.8] whitespace-normal text-gold"
+        >
+          <span className="hidden pointer-fine:inline">{ty.hintKeys}</span>
+          <span className="pointer-fine:hidden">{ty.hintTap}</span>
         </span>
-      ))}
-      {"};"}
-      <span
-        aria-hidden="true"
-        className="inline-block h-3.5 w-2 align-middle"
-        style={{ background: "#3fd0ff", animation: "blink 1s steps(1) infinite" }}
-      />
-    </div>
+      )}
+    </button>
   );
 }
 
 export function World01Creator() {
   const g = useGame();
+  const root = useRef<HTMLElement>(null);
   const [dlg, setDlg] = useState(0);
+  const [typedRaw, setTyped] = useState(0);
+  const [flash, setFlash] = useState(0);
   const committed = g.hasBadge("commit");
   const lastStep = creatorWorld.dialog.length - 1;
+  // Si el commit ya se hizo (logro guardado), el código aparece completo.
+  const typed = committed ? CODE_LEN : typedRaw;
+  const codeDone = typed >= CODE_LEN;
+
+  const sfxRef = useRef(g.sfx);
+  const typedRef = useRef(typed);
+  useEffect(() => {
+    sfxRef.current = g.sfx;
+    typedRef.current = typed;
+  }, [g.sfx, typed]);
+
+  const type = useCallback((chars: number) => {
+    const cur = typedRef.current;
+    if (cur >= CODE_LEN) return;
+    const next = Math.min(CODE_LEN, cur + chars);
+    typedRef.current = next;
+    setTyped(next);
+    sfxRef.current(next >= CODE_LEN ? "coin" : "step");
+  }, []);
+
+  // Teclado: cualquier letra o número escribe código con el mundo 01 a la vista.
+  useEffect(() => {
+    const section = root.current;
+    if (!section) return;
+    let active = false;
+    const io = new IntersectionObserver(([e]) => (active = e.intersectionRatio >= 0.3), { threshold: [0, 0.3, 0.6] });
+    io.observe(section);
+    const down = (e: KeyboardEvent) => {
+      if (!active || e.repeat || e.key.length !== 1 || e.key === " " || !canUseGameKey(e)) return;
+      type(ty.charsPerKey);
+    };
+    window.addEventListener("keydown", down);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("keydown", down);
+    };
+  }, [type]);
+
+  const commit = () => {
+    g.unlock("commit");
+    setFlash((f) => f + 1);
+  };
 
   const nextDlg = () => {
     setDlg((d) => (d + 1) % creatorWorld.dialog.length);
@@ -76,13 +155,20 @@ export function World01Creator() {
 
   return (
     <section
+      ref={root}
       id={world.anchor}
       data-world={world.index}
       className="world-section relative px-6 pt-[72px] pb-20"
       style={{ background: world.background }}
     >
       <div className="mx-auto flex max-w-[1320px] flex-col gap-9">
-        <WorldHeader world={world} />
+        <div className="flex flex-col gap-3">
+          <WorldHeader world={world} />
+          <p className="m-0 hidden items-center gap-2.5 font-pixel text-[9px] text-sky pointer-fine:flex">
+            <span>{ty.controlsLabel}</span>
+            <span className="border-[3px] border-black bg-cream px-2 py-1.5 text-ink">{ty.controlsHint}</span>
+          </p>
+        </div>
 
         <div className="flex flex-wrap items-stretch gap-7">
           {/* Habitación */}
@@ -133,9 +219,15 @@ export function World01Creator() {
 
             {/* Cartel LEVEL UP */}
             <div
+              key={flash}
               aria-hidden="true"
-              className="absolute top-9 left-[40%] flex h-24 w-[15%] min-w-20 items-center justify-center text-center font-pixel text-[10px] leading-[1.8] text-gold"
-              style={{ background: "#0e1530", border: "6px solid #ffd23f" }}
+              className="absolute top-9 left-[40%] flex h-24 w-[15%] min-w-20 items-center justify-center text-center font-pixel text-[10px] leading-[1.8]"
+              style={{
+                background: flash ? "#ffd23f" : "#0e1530",
+                color: flash ? "#070d1f" : "#ffd23f",
+                border: "6px solid #ffd23f",
+                animation: flash ? "pop .4s steps(4)" : undefined,
+              }}
             >
               {creatorWorld.signLines[0]}
               <br />
@@ -144,23 +236,36 @@ export function World01Creator() {
 
             {/* Monitores */}
             <div className="absolute inset-x-[6%] bottom-24 flex items-end justify-center gap-3.5">
-              <CodeScreen />
+              <CodeScreen typed={typed} onTap={() => type(ty.charsPerTap)} />
               <div
                 className="box-border flex h-[140px] max-w-[240px] flex-[1_1_0] flex-col justify-between gap-2 p-2.5"
                 style={{ background: "#070d1f", border: "8px solid #1b1b22" }}
               >
-                <span className="font-mono text-xs text-green">
-                  {creatorWorld.terminal[0]}
-                  <br />
-                  {creatorWorld.terminal[1]}
+                <span className="font-mono text-xs text-green" aria-live="polite">
+                  {committed ? (
+                    <>
+                      {creatorWorld.commitTerminal[0]}
+                      <br />
+                      {creatorWorld.commitTerminal[1]}
+                    </>
+                  ) : codeDone ? (
+                    <>
+                      {creatorWorld.terminal[0]}
+                      <br />
+                      {creatorWorld.terminal[1]}
+                    </>
+                  ) : (
+                    ty.terminalBusy
+                  )}
                 </span>
                 <PixelButton
                   tone="green"
                   size="xs"
                   shadow="none"
-                  onClick={() => g.unlock("commit")}
+                  onClick={commit}
                   aria-pressed={committed}
                   className="relative z-[3] px-1.5"
+                  style={codeDone && !committed ? { animation: "bob .8s steps(2) infinite" } : undefined}
                 >
                   {committed ? creatorWorld.commitDoneLabel : creatorWorld.commitLabel}
                 </PixelButton>

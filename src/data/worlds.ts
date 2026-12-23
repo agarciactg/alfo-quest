@@ -90,6 +90,18 @@ export const creatorWorld = {
   },
   codingAlt: "Andrés programando de espaldas frente a sus monitores",
   terminal: ["$ git status", "listo para el primer commit"],
+  /** Minijuego: escribir el código del monitor (teclado en escritorio, toques en móvil). */
+  typing: {
+    hintKeys: "PULSA TECLAS PARA PROGRAMAR",
+    hintTap: "TOCA LA PANTALLA PARA PROGRAMAR",
+    screenLabel: "Monitor de código: pulsa para escribir",
+    terminalBusy: "$ escribiendo código…",
+    controlsLabel: "TECLADO ▸",
+    controlsHint: "ESCRIBE CUALQUIER LETRA PARA PROGRAMAR",
+    charsPerKey: 3,
+    charsPerTap: 8,
+  },
+  commitTerminal: ["$ git commit", "[main] primer commit ✓"],
   commitLabel: "▶ git commit",
   commitDoneLabel: "✓ COMMIT HECHO",
   playerCardTitle: "FICHA DEL JUGADOR",
