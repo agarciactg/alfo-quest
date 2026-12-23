@@ -11,19 +11,22 @@ import { World03Rider } from "@/components/worlds/World03Rider";
 import { World04Challenger } from "@/components/worlds/World04Challenger";
 import { World05Water } from "@/components/worlds/World05Water";
 import { World06Traveler } from "@/components/worlds/World06Traveler";
-import { WorldPlaceholder } from "@/components/worlds/WorldPlaceholder";
+import { World07Projects } from "@/components/worlds/World07Projects";
+import { World08NextLevel } from "@/components/worlds/World08NextLevel";
 import { worlds } from "@/data/worlds";
 
-// Mundos ya construidos; el resto usa la sección provisional hasta su fase.
-const BUILT: Partial<Record<number, ComponentType>> = {
-  0: World00Start,
-  1: World01Creator,
-  2: World02Knowledge,
-  3: World03Rider,
-  4: World04Challenger,
-  5: World05Water,
-  6: World06Traveler,
-};
+// Un componente por mundo, en el mismo orden que `worlds` (src/data/worlds.ts).
+const WORLD_COMPONENTS: readonly ComponentType[] = [
+  World00Start,
+  World01Creator,
+  World02Knowledge,
+  World03Rider,
+  World04Challenger,
+  World05Water,
+  World06Traveler,
+  World07Projects,
+  World08NextLevel,
+];
 
 export default function Home() {
   return (
@@ -31,10 +34,10 @@ export default function Home() {
       <Hud />
       <main>
         {worlds.map((w) => {
-          const World = BUILT[w.index];
+          const World = WORLD_COMPONENTS[w.index];
           return (
             <Fragment key={w.num}>
-              {World ? <World /> : <WorldPlaceholder world={w} />}
+              <World />
               {w.dividerColor && <WorldDivider color={w.dividerColor} />}
             </Fragment>
           );

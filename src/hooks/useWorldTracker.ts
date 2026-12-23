@@ -22,10 +22,23 @@ export function useWorldTracker(onWorld: (index: number) => void) {
           },
         });
       });
-      // Los mundos cambian de alto al cargar fuentes/imágenes.
-      const refresh = () => ScrollTrigger.refresh();
-      window.addEventListener("load", refresh);
-      return () => window.removeEventListener("load", refresh);
+      // Los mundos cambian de alto al cargar fuentes/imágenes y al abrir paneles
+      // (detalle de una misión, destino del viaje…): se recalculan las posiciones
+      // cuando cambia el alto del documento.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let lastHeight = document.body.scrollHeight;
+      const ro = new ResizeObserver(() => {
+        const h = document.body.scrollHeight;
+        if (h === lastHeight) return;
+        lastHeight = h;
+        clearTimeout(timer);
+        timer = setTimeout(() => ScrollTrigger.refresh(), 120);
+      });
+      ro.observe(document.body);
+      return () => {
+        ro.disconnect();
+        clearTimeout(timer);
+      };
     },
     { dependencies: [onWorld] },
   );

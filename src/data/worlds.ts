@@ -253,18 +253,27 @@ export const nextLevelWorld = {
     messageLabel: "MENSAJE",
     submitLabel: "▶ ENVIAR",
     /**
-     * Texto de la referencia para el estado "enviado" sin servicio conectado.
-     * En la Fase 6 se ajusta a la regla de CLAUDE.md: nunca fingir el envío
-     * (con NEXT_PUBLIC_FORM_ENDPOINT se envía de verdad; sin él, se abre mailto:).
+     * Estados del envío. La referencia mostraba "¡MENSAJE LISTO! (FALTA CONECTAR
+     * EL ENVÍO)"; CLAUDE.md prohíbe fingir el envío, así que hay dos caminos:
+     * con NEXT_PUBLIC_FORM_ENDPOINT se envía de verdad; sin él se abre mailto:.
+     * (Textos propuestos en la Fase 6, pendientes de aprobación de Andrés.)
      */
-    referenceSentText: "¡MENSAJE LISTO! (FALTA CONECTAR EL ENVÍO)",
+    status: {
+      sending: "ENVIANDO…",
+      sent: "¡MENSAJE ENVIADO! GRACIAS, PLAYER 2.",
+      error: "NO SE PUDO ENVIAR. ESCRÍBEME DIRECTAMENTE A",
+      mailto: "SE ABRIÓ TU APP DE CORREO CON EL MENSAJE. ENVÍALO DESDE AHÍ.",
+    },
+    mailSubject: "Mensaje desde el portafolio",
   },
   closingPhrase: "“No todo en la vida es alegría, también hay enyucados y caballitos.”",
   closingSprites: [
-    { sprite: "alegria", label: "ALEGRÍA" },
-    { sprite: "enyucado", label: "ENYUCADO" },
-    { sprite: "caballito", label: "CABALLITO" },
+    { sprite: "alegria", label: "ALEGRÍA", alt: "Alegría, dulce cartagenero" },
+    { sprite: "enyucado", label: "ENYUCADO", alt: "Enyucado" },
+    { sprite: "caballito", label: "CABALLITO", alt: "Caballito de papaya" },
   ],
+  /** Desfile de personajes de los créditos (decorativo). */
+  creditSprites: ["dev", "rider", "runner", "swim_front", "travel", "pro"],
   finalPhrase: "LA VIDA ES UNA AVENTURA Y SIEMPRE EXISTE UN NUEVO NIVEL POR DESBLOQUEAR.",
   backToStart: "CONTINUE? ▶ VOLVER AL INICIO",
 } as const;
