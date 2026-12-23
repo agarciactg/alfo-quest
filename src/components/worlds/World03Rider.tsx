@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatedSprite } from "@/components/ui/AnimatedSprite";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelPanel } from "@/components/ui/PixelPanel";
@@ -9,12 +9,18 @@ import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
 import { riderWorld, worlds } from "@/data/worlds";
 import { MOTION_QUERIES, gsap, useGSAP } from "@/lib/gsap";
+import { canUseGameKey } from "@/lib/keyboard";
 import { HILLS, MOUNTAINS, type TerrainLayer } from "@/lib/riderTerrain";
 import type { SpriteScale } from "@/lib/sprites";
 
 // NIVEL 03 · THE RIDER — carretera con parallax (referencia: sección #nivel-03).
 // Encender la moto reanuda el parallax (GSAP), el sonido y desbloquea
 // ROAD EXPLORER; apagarla lo pausa. Con movimiento reducido no hay bucles.
+//
+// Pilotaje: la velocidad (0–120) escala el parallax (timeScale del timeline).
+// Escritorio, con el mundo 03 a la vista: ▶ acelera (enciende si hace falta),
+// ◀ frena, ▲ caballito. Móvil: botones que se pueden mantener pulsados.
+// Velocidad y distancia se escriben en el DOM por ref (sin re-render por frame).
 
 const world = worlds[3];
 const CLOUDS: SpriteScale[] = [4, 3, 5, 4];
@@ -25,6 +31,17 @@ const ROAD_PERIOD = 0.35;
 const ROAD_SHIFT = 120;
 /** Ciclo de atardecer (24 s en la referencia, ida y vuelta). */
 const DUSK_HALF = 12;
+
+/** Velocidad de crucero: la del parallax original (timeScale 1). */
+const CRUISE = 60;
+const MAX_SPEED = 120;
+const ACCEL = 45; // km/h por segundo con el acelerador
+const BRAKE = 90;
+const SETTLE = 25; // hacia crucero sin tocar nada
+/** El cuentakilómetros va acelerado para que se vea avanzar. */
+const DISTANCE_FACTOR = 30;
+const WHEELIE_MS = 700;
+const dr = riderWorld.drive;
 
 function Terrain({ layer }: { layer: TerrainLayer }) {
   return (
@@ -65,9 +82,17 @@ function Rock({ shadow }: { shadow: boolean }) {
 export function World03Rider() {
   const g = useGame();
   const [riding, setRiding] = useState(false);
+  const [moving, setMoving] = useState(false);
+  const [wheelie, setWheelie] = useState(false);
+  const [wheelies, setWheelies] = useState(0);
+  const root = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
-  const playState = riding ? "running" : "paused";
+  const speedText = useRef<HTMLSpanElement>(null);
+  const distText = useRef<HTMLSpanElement>(null);
+  const streaks = useRef<HTMLDivElement>(null);
+  const eng = useRef({ speed: 0, km: 0, throttle: 0 as -1 | 0 | 1, raf: 0, last: 0, moving: false, wheelieT: 0 as ReturnType<typeof setTimeout> | 0 });
+  const playState = moving ? "running" : "paused";
 
   useGSAP(
     () => {
@@ -92,22 +117,155 @@ export function World03Rider() {
     { scope: scene },
   );
 
-  // La moto enciende/apaga todo el parallax.
+  // Funciones vivas para los manejadores del motor (que se registran una sola vez).
+  const api = useRef({ start: () => {}, wheelie: () => {} });
+
+  const startEngine = () => {
+    if (riding) return;
+    setRiding(true);
+    g.sfx("moto");
+    g.unlock("road");
+  };
+  const stopEngine = () => {
+    setRiding(false);
+    g.sfx("click");
+  };
+  const toggleRide = () => (riding ? stopEngine() : startEngine());
+
+  const doWheelie = () => {
+    const e = eng.current;
+    if (!riding || e.speed < 5 || e.wheelieT) return;
+    setWheelie(true);
+    setWheelies((n) => n + 1);
+    g.sfx("moto");
+    e.wheelieT = setTimeout(() => {
+      e.wheelieT = 0;
+      setWheelie(false);
+    }, WHEELIE_MS);
+  };
+
   useEffect(() => {
-    tl.current?.paused(!riding);
+    api.current = { start: startEngine, wheelie: doWheelie };
+  });
+
+  // Bucle del motor: solo con la moto encendida.
+  useEffect(() => {
+    const e = eng.current;
+    const paint = () => {
+      if (speedText.current) speedText.current.textContent = String(Math.round(e.speed)).padStart(3, "0");
+      if (distText.current) distText.current.textContent = e.km.toFixed(1);
+      if (streaks.current) streaks.current.style.opacity = String(Math.max(0, (e.speed - 85) / 35));
+    };
+    if (!riding) {
+      cancelAnimationFrame(e.raf);
+      e.raf = 0;
+      e.speed = 0;
+      e.throttle = 0;
+      tl.current?.paused(true);
+      e.moving = false;
+      paint();
+      return;
+    }
+    const step = (t: number) => {
+      const dt = Math.min(0.05, (t - e.last) / 1000 || 0.016);
+      e.last = t;
+      if (e.throttle > 0) e.speed = Math.min(MAX_SPEED, e.speed + ACCEL * dt);
+      else if (e.throttle < 0) e.speed = Math.max(0, e.speed - BRAKE * dt);
+      else if (e.speed > 0 && e.speed !== CRUISE) {
+        // Sin tocar nada vuelve a crucero (si no está parada del todo).
+        const d = CRUISE - e.speed;
+        e.speed += Math.sign(d) * Math.min(Math.abs(d), SETTLE * dt);
+      }
+      e.km += (e.speed * dt * DISTANCE_FACTOR) / 3600;
+
+      const t2 = tl.current;
+      if (t2) {
+        if (e.speed <= 0.5) t2.paused(true);
+        else {
+          t2.timeScale(e.speed / CRUISE);
+          if (t2.paused()) t2.paused(false);
+        }
+      }
+      const mv = e.speed > 0.5;
+      if (mv !== e.moving) {
+        e.moving = mv;
+        setMoving(mv);
+      }
+      paint();
+      e.raf = requestAnimationFrame(step);
+    };
+    // Al encender arranca desde parado y sube sola a crucero.
+    e.speed = Math.max(e.speed, 1);
+    e.last = performance.now();
+    e.raf = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(e.raf);
+      e.raf = 0;
+    };
   }, [riding]);
 
-  const toggleRide = () => {
-    const on = !riding;
-    setRiding(on);
-    if (on) {
-      g.sfx("moto");
-      g.unlock("road");
-    } else g.sfx("click");
+  // Teclado: con el mundo 03 a la vista.
+  useEffect(() => {
+    const section = root.current;
+    if (!section) return;
+    const e = eng.current;
+    let active = false;
+    const io = new IntersectionObserver(
+      ([en]) => {
+        active = en.intersectionRatio >= 0.3;
+        if (!active) e.throttle = 0;
+      },
+      { threshold: [0, 0.3, 0.6] },
+    );
+    io.observe(section);
+    const down = (ev: KeyboardEvent) => {
+      if (!active || !canUseGameKey(ev)) return;
+      if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        api.current.start();
+        e.throttle = 1;
+      } else if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        e.throttle = -1;
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        if (!ev.repeat) api.current.wheelie();
+      }
+    };
+    const up = (ev: KeyboardEvent) => {
+      if ((ev.key === "ArrowRight" && e.throttle > 0) || (ev.key === "ArrowLeft" && e.throttle < 0)) e.throttle = 0;
+    };
+    const release = () => (e.throttle = 0);
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", release);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", release);
+      if (e.wheelieT) clearTimeout(e.wheelieT);
+    };
+  }, []);
+
+  /** Botones mantenibles (móvil y ratón). Con teclado (Enter) dan un empujón. */
+  const press = (dir: 1 | -1) => {
+    if (dir > 0) startEngine();
+    eng.current.throttle = dir;
+  };
+  const releaseThrottle = () => {
+    eng.current.throttle = 0;
+  };
+  const nudge = (dir: 1 | -1, ev: MouseEvent) => {
+    if (ev.detail !== 0) return; // clic de ratón/toque: ya lo hizo pointerdown
+    if (dir > 0) startEngine();
+    const e = eng.current;
+    e.speed = Math.max(0, Math.min(MAX_SPEED, e.speed + dir * 20));
   };
 
   return (
     <section
+      ref={root}
       id={world.anchor}
       data-world={world.index}
       className="world-section relative px-6 pt-[72px] pb-20"
@@ -115,7 +273,13 @@ export function World03Rider() {
     >
       <div className="mx-auto flex max-w-[1320px] flex-col gap-8">
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <WorldHeader world={world} introColor="#cfe8dc" className="flex-[1_1_480px]" />
+          <div className="flex flex-[1_1_480px] flex-col gap-3">
+            <WorldHeader world={world} introColor="#cfe8dc" />
+            <p className="m-0 hidden items-center gap-2.5 font-pixel text-[9px] text-moto pointer-fine:flex">
+              <span>{dr.controlsLabel}</span>
+              <span className="border-[3px] border-black bg-cream px-2 py-1.5 text-ink">{dr.controlsHint}</span>
+            </p>
+          </div>
           <PixelButton tone={riding ? "red" : "moto"} size="lg" shadow="lg" onClick={toggleRide} aria-pressed={riding} fg="#070d1f">
             {riding ? riderWorld.stopLabel : riderWorld.startLabel}
           </PixelButton>
@@ -191,8 +355,27 @@ export function World03Rider() {
           />
 
           {/* Andrés en su moto */}
+          {/* Líneas de velocidad (aparecen por encima de 85 km/h) */}
+          <div
+            ref={streaks}
+            aria-hidden="true"
+            className="motion-only pointer-events-none absolute inset-x-0 bottom-[150px] h-[120px] opacity-0"
+            style={{
+              background: "repeating-linear-gradient(180deg, transparent 0 18px, rgba(255,255,255,.55) 18px 20px, transparent 20px 34px)",
+              maskImage: "linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent)",
+            }}
+          />
+
           <div className="absolute bottom-10 left-[12%]" style={{ animation: "bob .5s steps(2) infinite", animationPlayState: playState }}>
-            <AnimatedSprite sheet="andres-ride" scale={5} playing={riding} alt={riderWorld.riderAlt} />
+            <div
+              style={{
+                transform: wheelie ? "rotate(-14deg)" : "none",
+                transformOrigin: "20% 100%",
+                transition: "transform .18s steps(3)",
+              }}
+            >
+              <AnimatedSprite sheet="andres-ride" scale={5} playing={moving} alt={wheelie ? riderWorld.riderWheelieAlt : riderWorld.riderAlt} />
+            </div>
           </div>
 
           {/* Panel del motor */}
@@ -206,7 +389,46 @@ export function World03Rider() {
             </span>
             <br />
             {riderWorld.modeLine}
+            <br />
+            <span aria-hidden="true">
+              {dr.speedLabel} <span ref={speedText} className="text-gold">000</span> {dr.speedUnit}
+              <br />
+              {dr.distanceLabel} <span ref={distText} className="text-gold">0.0</span> {dr.distanceUnit}
+              <br />
+              {dr.wheelieLabel} <span className="text-gold">{`×${wheelies}`}</span>
+            </span>
           </div>
+        </div>
+
+        {/* Controles (sirven en móvil y con ratón; en escritorio también las flechas) */}
+        <div role="group" aria-label={dr.controlsAria} className="flex flex-wrap gap-3 [&>*]:flex-[1_1_120px] [&>*]:touch-none [&>*]:select-none">
+          <PixelButton
+            tone="outline"
+            size="sm"
+            shadow="md"
+            onPointerDown={() => press(-1)}
+            onPointerUp={releaseThrottle}
+            onPointerLeave={releaseThrottle}
+            onPointerCancel={releaseThrottle}
+            onClick={(ev) => nudge(-1, ev)}
+          >
+            {dr.brakeLabel}
+          </PixelButton>
+          <PixelButton tone="cream" size="sm" shadow="md" onClick={doWheelie}>
+            {dr.wheelieButton}
+          </PixelButton>
+          <PixelButton
+            tone="moto"
+            size="sm"
+            shadow="md"
+            onPointerDown={() => press(1)}
+            onPointerUp={releaseThrottle}
+            onPointerLeave={releaseThrottle}
+            onPointerCancel={releaseThrottle}
+            onClick={(ev) => nudge(1, ev)}
+          >
+            {dr.throttleLabel}
+          </PixelButton>
         </div>
 
         {/* Tarjetas */}

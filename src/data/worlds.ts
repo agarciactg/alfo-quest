@@ -152,6 +152,21 @@ export const riderWorld = {
   signNewDestination: "NUEVO DESTINO ▸",
   signTurn: "↱",
   riderAlt: "Andrés con casco conduciendo su moto amarilla",
+  riderWheelieAlt: "Andrés haciendo un caballito en su moto amarilla",
+  /** Controles de pilotaje (teclado en escritorio, botones en móvil). */
+  drive: {
+    speedLabel: "VEL",
+    speedUnit: "KM/H",
+    distanceLabel: "DIST",
+    distanceUnit: "KM",
+    wheelieLabel: "CABALLITOS",
+    brakeLabel: "◀ FRENAR",
+    wheelieButton: "▲ CABALLITO",
+    throttleLabel: "ACELERAR ▶",
+    controlsAria: "Controles de la moto",
+    controlsLabel: "TECLADO ▸",
+    controlsHint: "▶ ACELERAR · ◀ FRENAR · ▲ CABALLITO",
+  },
   cards: [
     { title: "LA MÁQUINA", text: "Una TVS Raider amarilla y negra: mi compañera de carretera." },
     { title: "LA MISIÓN", text: "Salir a la vía, tomar curvas entre montañas y descubrir lugares recorriendo carreteras." },
