@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { AnimatedSprite } from "@/components/ui/AnimatedSprite";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
@@ -10,6 +10,7 @@ import { profile } from "@/data/profile";
 import { startWorld as sw, worlds } from "@/data/worlds";
 import { MOTION_QUERIES, gsap, useGSAP } from "@/lib/gsap";
 import { steppedHill } from "@/lib/scenery";
+import { StartPlayfield } from "./StartPlayfield";
 import type { SpriteScale } from "@/lib/sprites";
 
 // NIVEL 00 · PRESS START — nivel de plataformas ORIGINAL (decisión de Andrés,
@@ -38,31 +39,7 @@ const pad = (n: number, len: number) => String(n).padStart(len, "0");
 export function World00Start() {
   const g = useGame();
   const root = useRef<HTMLElement>(null);
-  const [used, setUsed] = useState<readonly number[]>([]);
-  /** Golpe (nº de bump) en el que cada bloque soltó su moneda. */
-  const [coinAt, setCoinAt] = useState<Record<number, number>>({});
-  const [bumps, setBumps] = useState<Record<number, number>>({});
-  const [jumping, setJumping] = useState(false);
-  const jumpT = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  useEffect(() => () => clearTimeout(jumpT.current), []);
-
-  const hitBlock = (i: number) => {
-    const bump = (bumps[i] ?? 0) + 1;
-    setBumps((b) => ({ ...b, [i]: bump }));
-    setJumping(true);
-    clearTimeout(jumpT.current);
-    jumpT.current = setTimeout(() => setJumping(false), 380);
-    if (used.includes(i)) {
-      g.sfx("click");
-      return;
-    }
-    setUsed((u) => [...u, i]);
-    setCoinAt((c) => ({ ...c, [i]: bump }));
-    g.sfx("coin");
-  };
-
-  const coins = used.length;
+  const [coins, setCoins] = useState(0);
   const score = g.badgeCount * 1000 + coins * 100;
 
   // Parallax suave al salir de la pantalla de inicio (solo sin movimiento reducido).
@@ -171,65 +148,8 @@ export function World00Start() {
         </div>
       </div>
 
-      {/* Bloques flotantes + Andrés */}
-      <div className="absolute bottom-[112px] left-1/2 h-[300px] w-[300px] -translate-x-1/2 xl:right-[8%] xl:left-auto xl:translate-x-0">
-        <div className="absolute top-0 left-[30px] flex">
-          {sw.blocks.map((kind, i) => {
-            const bumpKey = bumps[i] ?? 0;
-            if (kind === "stone") {
-              return (
-                <span
-                  key={i}
-                  aria-hidden="true"
-                  className="block size-12 border-4 border-black"
-                  style={{ background: "#d9a25a", boxShadow: "inset 4px 4px 0 #f0c27a, inset -4px -4px 0 #9c6a35" }}
-                />
-              );
-            }
-            const isUsed = used.includes(i);
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => hitBlock(i)}
-                aria-label={isUsed ? sw.emptyBlockLabel : sw.codeBlockLabel}
-                aria-disabled={isUsed || undefined}
-                className="relative size-12 cursor-pointer border-0 bg-transparent p-0"
-              >
-                <span
-                  key={bumpKey}
-                  className="flex size-full items-center justify-center border-4 border-black font-pixel text-[10px]"
-                  style={{
-                    background: isUsed ? "#5a6aa0" : "#3fd0ff",
-                    color: "#070d1f",
-                    boxShadow: isUsed ? "inset 4px 4px 0 #7a8ac0, inset -4px -4px 0 #3a4a7a" : "inset 4px 4px 0 #a8ecff, inset -4px -4px 0 #1f8fb8",
-                    animation: bumpKey ? "bump .24s steps(3)" : undefined,
-                  }}
-                >
-                  {isUsed ? "" : "</>"}
-                </span>
-                {coinAt[i] === bumpKey && (
-                  <span
-                    key={`coin-${bumpKey}`}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-10 left-1/2 -ml-[15px] opacity-0"
-                    style={{ animation: "coinpop .6s steps(6)" }}
-                  >
-                    <Sprite name="coin" scale={3} />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          className="absolute bottom-0 left-[102px]"
-          style={{ transform: jumping ? "translateY(-80px)" : "none", transition: "transform .16s steps(3)" }}
-        >
-          <Sprite name={jumping ? "dev_jump" : "dev"} scale={6} alt={jumping ? sw.heroJumpAlt : sw.heroAlt} eager />
-        </div>
-      </div>
+      {/* Bloques flotantes + Andrés (controlable con el teclado en escritorio) */}
+      <StartPlayfield onCoins={setCoins} />
 
       {/* Contenido */}
       <div className="relative mx-auto flex max-w-[1320px] flex-col items-start gap-5 px-6 pt-16 pb-[440px] max-[760px]:pt-[88px] xl:pb-[150px]">
@@ -283,6 +203,11 @@ export function World00Start() {
             {sw.cvLabel}
           </PixelButton>
         </nav>
+
+        <p className="m-0 hidden items-center gap-2.5 font-pixel text-[9px] text-ink pointer-fine:flex">
+          <span>{sw.controlsLabel}</span>
+          <span className="border-[3px] border-black bg-cream px-2 py-1.5">{sw.controlsHint}</span>
+        </p>
       </div>
     </section>
   );

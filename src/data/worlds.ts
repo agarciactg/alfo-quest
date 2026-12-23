@@ -61,10 +61,15 @@ export const startWorld = {
   heroJumpAlt: "Andrés saltando para golpear un bloque",
   /** Marcador decorativo de la pantalla de inicio (estilo plataformas de 8 bits). */
   scoreboard: { player: "ANDRÉS", world: "MUNDO", worldValue: "0-0", year: "AÑO", yearValue: "2026" },
-  /** Bloques flotantes: "code" suelta una moneda una vez; "stone" es decorativo. */
+  /** Bloques flotantes: "code" suelta una moneda y queda vacío; "stone" se rompe y suelta una moneda. */
   blocks: ["code", "stone", "code", "stone", "code"],
   codeBlockLabel: "Golpear el bloque de código",
   emptyBlockLabel: "Bloque de código vacío",
+  stoneBlockLabel: "Romper el bloque de piedra",
+  brokenBlockLabel: "Bloque de piedra roto",
+  /** Solo se muestra con ratón/teclado (pointer: fine). */
+  controlsLabel: "TECLADO ▸",
+  controlsHint: "◀ ▶ MOVER · ▲ SALTAR · ▼ SEGUIR",
 } as const;
 
 /* ---------------------------------------------------------------
