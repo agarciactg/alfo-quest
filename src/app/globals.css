@@ -53,6 +53,11 @@
 @keyframes runx { from { transform: translateX(-10%); } to { transform: translateX(70vw); } }
 @keyframes road { from { background-position: 0 0; } to { background-position: -120px 0; } }
 @keyframes wipe { from { background-position: 0 0; } to { background-position: 64px 0; } }
+/* Mundo 00 (nivel de plataformas original) */
+@keyframes bump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes coinpop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-64px); opacity: 0; } }
+@keyframes face { 0%, 49.99% { transform: scaleX(-1); } 50%, 100% { transform: scaleX(1); } }
+@keyframes patrol-move { from { transform: translateX(0); } to { transform: translateX(var(--patrol, 160px)); } }
 /* Spritesheets: recorre los frames en horizontal con steps(n). */
 @keyframes sprite-play { from { background-position: 0 0; } to { background-position: calc(var(--sheet-w) * -1) 0; } }
 
@@ -131,8 +136,6 @@
   .plane-sm { transform: scale(0.62); transform-origin: bottom left; }
   .hud-sm { padding: 8px 12px !important; gap: 8px 12px !important; }
   .sit-sm { transform: scale(0.7); transform-origin: bottom center; }
-  .sun-pos, .refl-pos { left: 50% !important; }
-  .palm-sm { transform: scale(0.6); transform-origin: bottom left; }
 }
 
 /* Movimiento reducido: todo en su estado final. */

@@ -24,7 +24,7 @@ export interface WorldMeta {
 }
 
 export const worlds: readonly WorldMeta[] = [
-  { index: 0, num: "00", anchor: "nivel-00", name: "PRESS START", menuLabel: "Press Start", segColor: "#ffd23f", kickerColor: "#9fd8ff", dividerColor: "#ffd23f", intro: null, background: "#ffc83a" },
+  { index: 0, num: "00", anchor: "nivel-00", name: "PRESS START", menuLabel: "Press Start", segColor: "#ffd23f", kickerColor: "#070d1f", dividerColor: "#ffd23f", intro: null, background: "#5ab0f0" },
   { index: 1, num: "01", anchor: "nivel-01", name: "THE CREATOR", menuLabel: "The Creator", segColor: "#3fd0ff", kickerColor: "#3fd0ff", dividerColor: "#3fd0ff", intro: "Mi base de operaciones: donde programo, estudio y convierto ideas en software.", background: "#1c2550" },
   { index: 2, num: "02", anchor: "nivel-02", name: "KNOWLEDGE UNLOCKED", menuLabel: "Knowledge Unlocked", segColor: "#ff8fbd", kickerColor: "#ff8fbd", dividerColor: "#ffc400", intro: "Mi inventario: lo que he aprendido y las herramientas que uso. Abre cada objeto. Los cofres cerrados esperan nuevas habilidades.", background: "linear-gradient(#1a0f3a, #2b1660 60%, #1a0f3a)" },
   { index: 3, num: "03", anchor: "nivel-03", name: "THE RIDER", menuLabel: "The Rider", segColor: "#ffc400", kickerColor: "#ffc400", dividerColor: "#e8412c", intro: "Mi moto amarilla y yo. Rodar es mi forma de sentir libertad: carreteras largas, curvas, montañas y lugares nuevos.", background: "#0d2a20" },
@@ -57,7 +57,14 @@ export const startWorld = {
     { label: "CONTACTO", anchor: "nivel-08" },
   ],
   cvLabel: "▼ CV PDF",
-  heroAlt: "Andrés en pixel art, sonriendo con audífonos al cuello, en la playa al atardecer",
+  heroAlt: "Andrés en pixel art, sonriendo con audífonos al cuello, listo para empezar el nivel",
+  heroJumpAlt: "Andrés saltando para golpear un bloque",
+  /** Marcador decorativo de la pantalla de inicio (estilo plataformas de 8 bits). */
+  scoreboard: { player: "ANDRÉS", world: "MUNDO", worldValue: "0-0", year: "AÑO", yearValue: "2026" },
+  /** Bloques flotantes: "code" suelta una moneda una vez; "stone" es decorativo. */
+  blocks: ["code", "stone", "code", "stone", "code"],
+  codeBlockLabel: "Golpear el bloque de código",
+  emptyBlockLabel: "Bloque de código vacío",
 } as const;
 
 /* ---------------------------------------------------------------

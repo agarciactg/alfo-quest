@@ -61,3 +61,17 @@ export function confetti(seed: number, count: number): ConfettiPiece[] {
     return { left: `${left}%`, color, animation: `fall ${dur}s linear ${delay}s infinite` };
   });
 }
+
+/**
+ * Colina escalonada (pixel art) para el mundo 00: puntos de un <polygon> en un
+ * viewBox `0 0 w h`. El perfil es un seno redondeado a escalones de `step` px.
+ */
+export function steppedHill(w: number, h: number, step = 8): string {
+  const pts: string[] = [`0,${h}`];
+  for (let x = 0; x < w; x += step) {
+    const y = Math.round((h - h * Math.sin((Math.PI * (x + step / 2)) / w)) / step) * step;
+    pts.push(`${x},${y}`, `${x + step},${y}`);
+  }
+  pts.push(`${w},${h}`);
+  return pts.join(" ");
+}
