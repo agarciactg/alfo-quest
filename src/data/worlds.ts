@@ -165,6 +165,7 @@ export const challengerWorld = {
    --------------------------------------------------------------- */
 export const waterWorld = {
   fishLabel: "Atrapar el pez dorado",
+  swimmerAlt: "Andrés nadando con gorro rosado y gafas",
   cards: [
     { title: "PISCINA", text: "Entreno por carriles con gorro y gafas: técnica, ritmo y constancia." },
     { title: "MAR ABIERTO", text: "Nado en el mar con boya de seguridad: el mismo reto, sin paredes." },
@@ -180,6 +181,9 @@ export const travelerWorld = {
   airportSign: "AEROPUERTO · SALIDAS",
   gate: "G06",
   destinationBanner: "DESTINO DESBLOQUEADO",
+  travelerAlt: "Andrés viajero con chaqueta café y gafas de sol",
+  planeAlt: "Avión",
+  destinationAlt: "Andrés frente a una laguna de páramo",
   pass: {
     title: "PASE DE ABORDAR",
     fields: [
