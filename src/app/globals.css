@@ -60,6 +60,18 @@
 @keyframes patrol-move { from { transform: translateX(0); } to { transform: translateX(var(--patrol, 160px)); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes debris { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+/* Mundo 05: delfines (ida y vuelta, ondas y salto) y burbujas del nadador. */
+@keyframes dolphin-x { from { transform: translateX(-200px); } to { transform: translateX(110vw); } }
+@keyframes dolphin-arc { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-26px) rotate(-14deg); } 75% { transform: translateY(26px) rotate(14deg); } }
+@keyframes dolphin-leap {
+  0%, 52% { transform: translateY(150px) rotate(-50deg); opacity: 0; }
+  56% { transform: translateY(90px) rotate(-50deg); opacity: 1; }
+  64% { transform: translate(60px, -70px) rotate(-10deg); }
+  72% { transform: translate(120px, -40px) rotate(30deg); }
+  80% { transform: translate(170px, 90px) rotate(60deg); opacity: 1; }
+  84%, 100% { transform: translate(180px, 150px) rotate(60deg); opacity: 0; }
+}
+@keyframes bubble-up { from { transform: translate(0, 0) scale(0.5); opacity: 1; } to { transform: translate(var(--dx), -110px) scale(1.1); opacity: 0; } }
 /* Spritesheets: recorre los frames en horizontal con steps(n). */
 @keyframes sprite-play { from { background-position: 0 0; } to { background-position: calc(var(--sheet-w) * -1) 0; } }
 

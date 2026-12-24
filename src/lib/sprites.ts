@@ -65,6 +65,8 @@ export const SHEETS = {
   "andres-coding": { frameW: 16, frameH: 20, frames: 1 },
   /** Original del proyecto (no está en docs/recursos): el "bug" del mundo 00. */
   "bug-walk": { frameW: 12, frameH: 8, frames: 2 },
+  /** Original del proyecto (scripts/gen-dolphin.py): delfín del mundo 05. */
+  "dolphin-swim": { frameW: 24, frameH: 12, frames: 2 },
 } as const;
 
 export type SheetName = keyof typeof SHEETS;

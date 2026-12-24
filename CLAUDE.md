@@ -122,7 +122,7 @@ Todo el contenido (textos, proyectos, habilidades, logros, enlaces) vive en `src
 | 02 | KNOWLEDGE UNLOCKED | Inventario | Seleccionar objeto → panel de detalle; el título → KNOWLEDGE UNLOCKED |
 | 03 | THE RIDER | Carretera con parallax (montañas, palmeras, señales) | Encender la moto: activa el parallax y el sonido → ROAD EXPLORER |
 | 04 | THE CHALLENGER | Torre del Reloj, muralla, meta | Cruzar la meta → confeti → FINISH LINE; medallas 21K y 5K |
-| 05 | THE WATER WORLD | Submarino: rayos de luz, burbujas, peces, algas | Pez dorado → WATER EXPLORER |
+| 05 | THE WATER WORLD | Submarino: rayos de luz, burbujas, peces, algas y delfines (`dolphin-swim`, original) en ambos sentidos, uno saltando | Andrés nada solo; ◀ ▶ (mantener = turbo) y ▲ burbujas, también con botones. Tocar el pez dorado (tras tomar el control) o pulsarlo → WATER EXPLORER; el pez escapa |
 | 06 | THE WORLD TRAVELER | Aeropuerto → despegue → laguna de páramo | 6 pasos con pase de abordar → WORLD DISCOVERER |
 | 07 | MY PROJECTS | Pantalla de selección de misiones | Abrir una misión → detalle → PROJECT BUILDER |
 | 08 | THE NEXT LEVEL | Amanecer en la montaña | Aceptar el siguiente nivel → NEXT LEVEL; contacto, CV, formulario, frase y créditos |

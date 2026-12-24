@@ -217,6 +217,17 @@ export const waterWorld = {
     { title: "PADDLE", text: "También remo de pie sobre tabla. Otra forma de explorar el agua." },
   ],
   hint: "PISTA: ATRAPA EL PEZ DORADO PARA UN LOGRO SECRETO DEL AGUA",
+  swim: {
+    controlsLabel: "TECLADO ▸",
+    controlsHint: "◀ ▶ NADAR (MANTÉN = TURBO) · ▲ BURBUJAS",
+    controlsAria: "Controles del nadador",
+    leftLabel: "◀ NADAR",
+    bubblesButton: "▲ BURBUJAS",
+    rightLabel: "NADAR ▶",
+    fishLabel: "PECES DORADOS",
+    bubblesLabel: "BURBUJAS",
+    turboLabel: "TURBO",
+  },
 } as const;
 
 /* ---------------------------------------------------------------
