@@ -39,9 +39,20 @@ export const SPRITES = {
   cloud_sun: { w: 20, h: 6 },
   palm_sil: { w: 16, h: 16 },
   sun: { w: 28, h: 28 },
+  // Originales del proyecto (scripts/gen-tech-logos.py): logos de tecnologías en pixel art.
+  logo_python: { w: 16, h: 16 },
+  logo_ts: { w: 16, h: 16 },
+  logo_fastapi: { w: 16, h: 16 },
+  logo_django: { w: 16, h: 16 },
+  logo_react: { w: 16, h: 16 },
+  logo_data: { w: 16, h: 16 },
+  logo_docker: { w: 16, h: 16 },
+  logo_auth: { w: 16, h: 16 },
+  logo_ia: { w: 16, h: 16 },
 } as const;
 
 export type SpriteName = keyof typeof SPRITES;
+export type TechLogo = "python" | "ts" | "fastapi" | "django" | "react" | "data" | "docker" | "auth" | "ia";
 
 export const SHEETS = {
   "andres-walk": { frameW: 16, frameH: 24, frames: 2 },
@@ -76,3 +87,7 @@ export const SKILL_KIND_SPRITE = {
   coin: "coin",
   chest: "chest",
 } as const satisfies Record<string, SpriteName>;
+
+/** Sprite de una casilla del inventario: el logo de la tecnología o, si no tiene, el objeto del juego. */
+export const skillSprite = (s: { kind: keyof typeof SKILL_KIND_SPRITE; logo?: TechLogo }): SpriteName =>
+  s.logo ? (`logo_${s.logo}` as const) : SKILL_KIND_SPRITE[s.kind];

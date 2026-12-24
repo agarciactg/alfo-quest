@@ -8,7 +8,7 @@ import { useGame } from "@/context/GameContext";
 import { DEFAULT_SKILL_ID, skills } from "@/data/skills";
 import { knowledgeWorld as kw, worlds } from "@/data/worlds";
 import { starField } from "@/lib/scenery";
-import { SKILL_KIND_SPRITE } from "@/lib/sprites";
+import { skillSprite } from "@/lib/sprites";
 
 // NIVEL 02 · KNOWLEDGE UNLOCKED — inventario tipo menú de RPG (referencia: #nivel-02).
 // - Clic/toque o, con el foco en el inventario, flechas ◀ ▶ ▲ ▼ (Inicio/Fin):
@@ -167,7 +167,7 @@ export function World02Knowledge() {
                         className="block"
                         style={it.kind === "chest" && shakes ? { animation: "shake .3s steps(4)" } : undefined}
                       >
-                        <Sprite name={SKILL_KIND_SPRITE[it.kind]} scale={4} />
+                        <Sprite name={skillSprite(it)} scale={it.logo ? 3 : 4} />
                       </span>
                       <span>{it.short}</span>
                     </button>

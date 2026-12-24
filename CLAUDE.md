@@ -80,6 +80,7 @@ Portafolio personal de **Andrés Alfonso García Álvarez** (Ingeniero Informát
 - Crea un componente `<Sprite name scale alt? />` y otro `<AnimatedSprite sheet scale fps playing />` (con `playing=false` se queda en el frame 0; también si hay movimiento reducido).
 - Personaje: `dev` (protagonista), `back` (programando de espaldas), `rider` / `moto`, `runner`, `swim_*`, `travel`, `pro`, `runner_up` (celebrando), `dev_jump`.
 - Objetos: `coin`, `star`, `star_off`, `chest`, `medal`, `medal_g`, `fish`, `fish2`, `tower` (Torre del Reloj), `palm`, `palm_sil`, `sun`, `gull`, `cloud`, `cloud_sun`, `plane`, `suitcase`, `heart`, `alegria`, `enyucado`, `caballito`.
+- Logos de tecnologías (originales del proyecto, mundo 02): `logo_python`, `logo_ts`, `logo_fastapi`, `logo_django`, `logo_react`, `logo_data` (PostgreSQL), `logo_docker`, `logo_auth` (Google), `logo_ia` (Gemini). Reinterpretados en pixel art 16x16 con `scripts/gen-tech-logos.py`.
 
 ---
 
