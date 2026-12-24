@@ -68,9 +68,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const save = useSyncExternalStore(saveStore.subscribe, saveStore.getSnapshot, saveStore.getServerSnapshot);
 
   const [world, setWorld] = useState(0);
-  // Sonido SIEMPRE apagado al cargar.
-  const [sound, setSound] = useState(false);
-  const [music, setMusic] = useState(false);
+  // Sonido y música activados por defecto (decisión de Andrés). Los navegadores
+  // bloquean el audio hasta el primer gesto, así que la música arranca entonces.
+  const [sound, setSound] = useState(true);
+  const [music, setMusic] = useState(true);
+  // Copia síncrona de "quiere música", leída por el listener del primer gesto.
+  const wantMusic = useRef(true);
   const [panel, setPanel] = useState<Panel>(null);
   const [toast, setToast] = useState<Toast | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -83,6 +86,19 @@ export function GameProvider({ children }: { children: ReactNode }) {
     },
     [],
   );
+
+  // Primer gesto del visitante (clic, toque o tecla): arranca la música si sigue
+  // activada. Escucha en window, tras los manejadores de React, para respetar un
+  // clic que justo la apaga.
+  useEffect(() => {
+    const events = ["click", "keydown", "touchend"] as const;
+    const onFirstGesture = () => {
+      events.forEach((e) => window.removeEventListener(e, onFirstGesture));
+      if (wantMusic.current) startMusic();
+    };
+    events.forEach((e) => window.addEventListener(e, onFirstGesture));
+    return () => events.forEach((e) => window.removeEventListener(e, onFirstGesture));
+  }, [startMusic]);
 
   const showToast = useCallback((t: Toast) => {
     setToast(t);
@@ -112,6 +128,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (!on) {
       stopMusic();
       setMusic(false);
+      wantMusic.current = false;
     }
     setSound(on);
     // Confirmación audible al activar (la referencia usa force=true).
@@ -124,6 +141,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     if (on) startMusic();
     else stopMusic();
     setMusic(on);
+    wantMusic.current = on;
   }, [sound, music, startMusic, stopMusic]);
 
   const setVol = useCallback((v: number) => {

@@ -1,5 +1,5 @@
 // Partida guardada en localStorage: logros, secreto y volumen.
-// El sonido NO se guarda: siempre arranca apagado (CLAUDE.md §2).
+// El sonido NO se guarda: siempre arranca activado y la música suena tras el primer gesto (CLAUDE.md §2).
 // Se consume con useSyncExternalStore: el servidor y la hidratación usan
 // DEFAULT_SAVE y luego el cliente pasa a lo guardado, sin desajustes.
 

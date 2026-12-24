@@ -27,7 +27,7 @@ Portafolio personal de **Andrés Alfonso García Álvarez** (Ingeniero Informát
 
 - **No inventes datos**: ni tecnologías, porcentajes, fechas, tiempos de carrera, cargos, empresas ni certificaciones. Si falta algo, deja un placeholder visible `[POR COMPLETAR: …]` y avísame.
 - **Sin copiar propiedad intelectual** (Nintendo, Mario, etc.). Toda la estética es original.
-- **Sonido apagado por defecto**: solo suena si el usuario lo activa. Controles visibles (on/off, música, volumen).
+- **Sonido y música activados por defecto** (decisión de Andrés, sustituye a "sonido apagado"). Los navegadores bloquean el audio hasta el primer gesto, así que la música arranca con el primer clic, toque o tecla. Controles visibles (on/off, música, volumen) para apagarlo.
 - **`prefers-reduced-motion`**: sin parallax, sin bucles ni scroll suave; todo en su estado final. Usa `gsap.matchMedia()` y las reglas CSS de la referencia.
 - **Responsive de verdad** (no un escritorio encogido): móvil 360–430 px, tablet y escritorio. Sin scroll horizontal nunca. Botones táctiles de ≥44 px de alto.
 - **Accesibilidad**: `<button>`, `<a>`, `<label>` reales; `alt` en imágenes; sprites decorativos con `aria-hidden`; foco visible; contraste AA.
