@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
 import { projects, projectsUi, type Project } from "@/data/projects";
 import { worlds } from "@/data/worlds";
+import { NEW_TAB_NOTE } from "@/lib/links";
 
 // NIVEL 07 · MY PROJECTS — selección de misiones (referencia: sección #nivel-07).
 // Abrir una misión muestra su detalle y desbloquea PROJECT BUILDER.
@@ -124,26 +125,7 @@ export function World07Projects() {
                 </h3>
                 <p className="m-0 text-[17px] leading-[1.55]">{project.description}</p>
 
-                {project.screenshot ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={project.screenshot.src}
-                    alt={project.screenshot.alt}
-                    width={1280}
-                    height={673}
-                    loading="lazy"
-                    decoding="async"
-                    className="block aspect-video w-full border-[3px] border-black object-cover object-top"
-                  />
-                ) : (
-                  <div
-                    role="img"
-                    aria-label={`${project.screenshotPlaceholder}: ${projectsUi.screenshotPending.toLowerCase()}`}
-                    className="flex aspect-video w-full items-center justify-center border-[3px] border-black bg-[#d8d2c2] p-3 text-center font-pixel text-[10px] text-[#4a4a54]"
-                  >
-                    {projectsUi.screenshotPending}
-                  </div>
-                )}
+                <Gallery project={project} />
 
                 <div className="flex flex-wrap gap-2.5">
                   {project.repos.map((r) => (
@@ -167,5 +149,113 @@ export function World07Projects() {
         )}
       </div>
     </section>
+  );
+}
+
+/** Galería de capturas de una misión: ◀ ▶, miniaturas y flechas del teclado. */
+function Gallery({ project }: { project: Project }) {
+  const g = useGame();
+  const [index, setIndex] = useState(0);
+  const shots = project.screenshots;
+
+  if (shots.length === 0) {
+    return (
+      <div
+        role="img"
+        aria-label={`${project.screenshotPlaceholder}: ${projectsUi.screenshotPending.toLowerCase()}`}
+        className="flex aspect-video w-full items-center justify-center border-[3px] border-black bg-[#d8d2c2] p-3 text-center font-pixel text-[10px] text-[#4a4a54]"
+      >
+        {projectsUi.screenshotPending}
+      </div>
+    );
+  }
+
+  const shot = shots[index];
+  const many = shots.length > 1;
+  const go = (i: number) => {
+    const n = (i + shots.length) % shots.length;
+    if (n === index) return;
+    setIndex(n);
+    g.sfx("step");
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!many) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      go(index + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(index - 1);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-2.5" onKeyDown={onKeyDown}>
+      <div className="relative">
+        <a href={shot.src} target="_blank" rel="noopener noreferrer" className="block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            key={shot.src}
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            loading="lazy"
+            decoding="async"
+            className="block aspect-video w-full border-[3px] border-black bg-[#d8d2c2] object-cover object-top"
+            style={{ animation: "pop .25s steps(3)" }}
+          />
+          <span className="sr-only">{NEW_TAB_NOTE}</span>
+        </a>
+        {many && (
+          <>
+            <PixelButton
+              tone="dark"
+              size="xs"
+              shadow="sm"
+              onClick={() => go(index - 1)}
+              aria-label={projectsUi.galleryPrevAria}
+              className="absolute top-1/2 left-2 min-w-11 -translate-y-1/2"
+            >
+              {projectsUi.galleryPrev}
+            </PixelButton>
+            <PixelButton
+              tone="dark"
+              size="xs"
+              shadow="sm"
+              onClick={() => go(index + 1)}
+              aria-label={projectsUi.galleryNextAria}
+              className="absolute top-1/2 right-2 min-w-11 -translate-y-1/2"
+            >
+              {projectsUi.galleryNext}
+            </PixelButton>
+            <span
+              aria-live="polite"
+              className="absolute right-2 bottom-2 border-2 border-black bg-ink px-1.5 py-1 font-pixel text-[8px] text-gold"
+            >
+              {`${index + 1}/${shots.length}`}
+            </span>
+          </>
+        )}
+      </div>
+      {many && (
+        <div role="group" aria-label={projectsUi.galleryThumbsAria} className="flex gap-2 overflow-x-auto pb-1">
+          {shots.map((sh, i) => (
+            <button
+              key={sh.src}
+              type="button"
+              onClick={() => go(i)}
+              aria-pressed={i === index}
+              aria-label={`${i + 1}/${shots.length}: ${sh.alt}`}
+              className="shrink-0 cursor-pointer border-[3px] bg-transparent p-0"
+              style={{ borderColor: i === index ? "#ffd23f" : "#000", opacity: i === index ? 1 : 0.7 }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={sh.src} alt="" width={80} height={41} loading="lazy" decoding="async" className="block h-[41px] w-20 object-cover object-top" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
