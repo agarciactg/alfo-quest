@@ -106,7 +106,7 @@ Todo el contenido (textos, proyectos, habilidades, logros, enlaces) vive en `src
 
 - **Contacto**: GitHub `https://github.com/agarciactg` · LinkedIn `https://www.linkedin.com/in/agarciactg/` · `mailto:agarciactg@gmail.com`.
 - **CV**: `/cv/CV-Andres-Garcia.pdf` con el atributo `download`. Aparece en los atajos de la pantalla de inicio, en el menú de pausa y en el mundo 08.
-- **Proyectos (mundo 07)**: Vortex (`vortex-back`, `vortex-front`), Fisio Elite (`fisio-elite-back`, `fisio-elite-front`) e InverColombia (`inverco-back`, `inverco-front`). Los textos, el stack y las funciones están en la referencia. InverColombia usa `/proyectos/inverco.webp`; Vortex y Fisio Elite llevan un recuadro "Captura pendiente" hasta que Andrés pase las imágenes.
+- **Proyectos (mundo 07)**, en este orden: MareApp (`mareapp_back`, `legado_cartagena`), Fisio Elite (`fisio-elite-back`, `fisio-elite-front`), Vortex (`vortex-back`, `vortex-front`) e InverColombia (`inverco-back`, `inverco-front`). Cada misión tiene una galería de capturas (`screenshots`) en `/proyectos/*.webp`; Vortex lleva el recuadro "Captura pendiente" hasta que Andrés pase las imágenes.
 - **Logros (8)**: FIRST COMMIT, KNOWLEDGE UNLOCKED, ROAD EXPLORER, FINISH LINE, WATER EXPLORER, WORLD DISCOVERER, PROJECT BUILDER y NEXT LEVEL. El disparador de cada uno está en `badgeDefs()` de la referencia. Hay además un secreto: la luna de la pantalla de inicio.
 - **Frase obligatoria (cierre)**: "No todo en la vida es alegría, también hay enyucados y caballitos." (con los sprites `alegria`, `enyucado` y `caballito`).
 
