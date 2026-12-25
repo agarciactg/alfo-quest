@@ -56,7 +56,6 @@
 /* Mundo 00 (nivel de plataformas original) */
 @keyframes bump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 @keyframes coinpop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-64px); opacity: 0; } }
-@keyframes face { 0%, 49.99% { transform: scaleX(-1); } 50%, 100% { transform: scaleX(1); } }
 @keyframes patrol-move { from { transform: translateX(0); } to { transform: translateX(var(--patrol, 160px)); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes debris { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }

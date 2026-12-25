@@ -15,7 +15,7 @@ import type { SpriteScale } from "@/lib/sprites";
 // sustituye al atardecer en la playa de la referencia). Convenciones del género
 // (marcador, cielo plano, colinas, bloques flotantes, suelo de bloques) con
 // elementos propios: bloques de código </>, piedra coralina de Cartagena, un
-// "bug" que patrulla y la luna secreta de siempre. Nada de Nintendo.
+// cangrejo caribeño que patrulla y la luna secreta de siempre. Nada de Nintendo.
 
 const CLOUDS: SpriteScale[] = [6, 4, 5, 4];
 const HILLS = [
@@ -136,15 +136,13 @@ export function World00Start() {
         <div className="h-8" style={stoneRow(0)} />
       </div>
 
-      {/* Bug que patrulla */}
+      {/* Cangrejo caribeño que patrulla (camina de lado, siempre de frente) */}
       <div
         aria-hidden="true"
         className="absolute bottom-[112px] left-[4%] [--patrol:56px] min-[420px]:[--patrol:90px] xl:left-[6%] xl:[--patrol:240px]"
         style={{ animation: "patrol-move 7s linear infinite alternate" }}
       >
-        <div style={{ animation: "face 14s linear infinite" }}>
-          <AnimatedSprite sheet="bug-walk" scale={4} fps={4} />
-        </div>
+        <AnimatedSprite sheet="crab-walk" scale={4} fps={6} />
       </div>
 
       {/* Bloques flotantes + Andrés (controlable con el teclado en escritorio) */}

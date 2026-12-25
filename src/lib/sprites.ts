@@ -63,8 +63,8 @@ export const SHEETS = {
   "andres-jump": { frameW: 16, frameH: 24, frames: 1 },
   "andres-celebrate": { frameW: 16, frameH: 24, frames: 1 },
   "andres-coding": { frameW: 16, frameH: 20, frames: 1 },
-  /** Original del proyecto (no está en docs/recursos): el "bug" del mundo 00. */
-  "bug-walk": { frameW: 12, frameH: 8, frames: 2 },
+  /** Original del proyecto (scripts/gen-crab.py): el cangrejo del mundo 00. */
+  "crab-walk": { frameW: 16, frameH: 12, frames: 2 },
   /** Original del proyecto (scripts/gen-dolphin.py): delfín del mundo 05. */
   "dolphin-swim": { frameW: 24, frameH: 12, frames: 2 },
 } as const;
