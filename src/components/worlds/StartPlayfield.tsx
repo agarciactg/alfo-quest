@@ -225,7 +225,9 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
   const heroAlt = mode === "jump" ? sw.heroJumpAlt : sw.heroAlt;
 
   return (
-    <div ref={fieldRef} className="absolute inset-x-6 bottom-[112px] h-[300px] xl:right-[2%] xl:left-[56%]">
+    // z-10: por encima del bloque de contenido (que en móvil llega hasta el suelo);
+    // pointer-events-none para no tapar ese contenido: solo los botones reciben toques.
+    <div ref={fieldRef} className="pointer-events-none absolute inset-x-6 bottom-[112px] z-10 h-[300px] xl:right-[2%] xl:left-[56%]">
       {/* Fila de bloques, centrada */}
       <div className="absolute top-0 left-1/2 flex -translate-x-1/2">
         {sw.blocks.map((kind, i) => {
@@ -250,7 +252,7 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
               }}
               aria-label={label}
               aria-disabled={isSpent || undefined}
-              className="relative size-12 cursor-pointer border-0 bg-transparent p-0"
+              className="pointer-events-auto relative size-12 cursor-pointer border-0 bg-transparent p-0"
             >
               <span
                 key={bumpKey}
