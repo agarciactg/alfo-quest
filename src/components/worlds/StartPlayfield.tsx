@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { AnimatedSprite } from "@/components/ui/AnimatedSprite";
 import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
@@ -11,7 +11,8 @@ import { canUseGameKey } from "@/lib/keyboard";
 // - Escritorio: ← → mueven a Andrés, ↑ salta; al golpear un bloque desde abajo,
 //   el bloque </> suelta una moneda (y queda vacío) y la piedra se rompe y suelta
 //   otra. ↓ y la rueda del ratón no se tocan: la página sigue bajando como siempre.
-// - Táctil (o sin teclado): se pulsan los bloques y Andrés salta en su sitio.
+// - Táctil: cruceta discreta sobre el suelo (◀ ▶ mantenibles, ▲ salta), solo en
+//   pantallas táctiles; también se pueden pulsar los bloques (Andrés salta en su sitio).
 // El movimiento va en un bucle requestAnimationFrame que solo escribe `transform`
 // (sin re-render por frame). Solo escucha el teclado con el mundo 00 a la vista,
 // y nunca mientras se escribe en un campo o hay un diálogo abierto.
@@ -84,6 +85,7 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
 
   const hitRef = useRef(hitBlock);
   const jumpRef = useRef<(noHit?: boolean) => void>(() => {});
+  const moveRef = useRef<(dir: -1 | 1, on: boolean) => void>(() => {});
   useEffect(() => {
     hitRef.current = hitBlock;
   }, [hitBlock]);
@@ -154,6 +156,11 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
       }
     };
     jumpRef.current = jump;
+    moveRef.current = (dir, on) => {
+      if (dir < 0) p.left = on;
+      else p.right = on;
+      if (on) kick();
+    };
 
     const ro = new ResizeObserver(() => {
       p.half = Math.max(0, field.clientWidth / 2 - HERO_W / 2);
@@ -208,6 +215,12 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
       p.raf = 0;
     };
   }, []);
+
+  /** Toque con teclado en la cruceta: un paso corto. */
+  const nudge = (dir: -1 | 1) => {
+    moveRef.current(dir, true);
+    setTimeout(() => moveRef.current(dir, false), 170);
+  };
 
   const heroAlt = mode === "jump" ? sw.heroJumpAlt : sw.heroAlt;
 
@@ -287,6 +300,51 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
           <Sprite name={mode === "jump" ? "dev_jump" : "dev"} scale={6} eager />
         )}
       </div>
+
+      {/* Cruceta táctil, sobre el suelo de piedra (solo pantallas táctiles) */}
+      <div
+        role="group"
+        aria-label={sw.touch.aria}
+        className="pointer-events-none absolute inset-x-0 top-[calc(100%+34px)] hidden justify-between pointer-coarse:flex"
+      >
+        <div className="flex gap-3">
+          <PadButton label={sw.touch.left} onHold={(on) => moveRef.current(-1, on)} onNudge={() => nudge(-1)}>
+            ◀
+          </PadButton>
+          <PadButton label={sw.touch.right} onHold={(on) => moveRef.current(1, on)} onNudge={() => nudge(1)}>
+            ▶
+          </PadButton>
+        </div>
+        <PadButton label={sw.touch.jump} onHold={(on) => on && jumpRef.current()} onNudge={() => jumpRef.current()}>
+          ▲
+        </PadButton>
+      </div>
     </div>
+  );
+}
+
+/** Botón de la cruceta: se mantiene pulsado con el dedo; con teclado (Enter) da un toque. */
+function PadButton({ label, onHold, onNudge, children }: { label: string; onHold: (on: boolean) => void; onNudge: () => void; children: ReactNode }) {
+  const off = () => onHold(false);
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onPointerDown={(e) => {
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId); // sigue pulsado aunque el dedo se deslice
+        } catch {}
+        onHold(true);
+      }}
+      onPointerUp={off}
+      onPointerCancel={off}
+      onLostPointerCapture={off}
+      onClick={(e: MouseEvent) => e.detail === 0 && onNudge()}
+      onContextMenu={(e) => e.preventDefault()}
+      className="pointer-events-auto flex size-12 cursor-pointer touch-none items-center justify-center border-[3px] border-cream font-pixel text-sm text-cream select-none [-webkit-touch-callout:none] active:translate-y-[2px] active:bg-[rgba(7,13,31,.8)]"
+      style={{ background: "rgba(7,13,31,.5)", boxShadow: "3px 3px 0 rgba(0,0,0,.6)" }}
+    >
+      <span aria-hidden="true">{children}</span>
+    </button>
   );
 }

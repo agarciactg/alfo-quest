@@ -59,6 +59,13 @@ export const startWorld = {
   cvLabel: "▼ CV PDF",
   heroAlt: "Andrés en pixel art, sonriendo con audífonos al cuello, listo para empezar el nivel",
   heroJumpAlt: "Andrés saltando para golpear un bloque",
+  /** Cruceta táctil (solo en pantallas táctiles). */
+  touch: {
+    aria: "Controles táctiles de Andrés",
+    left: "Mover a Andrés a la izquierda",
+    right: "Mover a Andrés a la derecha",
+    jump: "Saltar",
+  },
   /** Marcador decorativo de la pantalla de inicio (estilo plataformas de 8 bits). */
   scoreboard: { player: "ANDRÉS", world: "MUNDO", worldValue: "0-0", year: "AÑO", yearValue: "2026" },
   /** Bloques flotantes: "code" suelta una moneda y queda vacío; "stone" se rompe y suelta una moneda. */

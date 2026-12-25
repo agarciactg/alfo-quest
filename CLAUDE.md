@@ -117,7 +117,7 @@ Todo el contenido (textos, proyectos, habilidades, logros, enlaces) vive en `src
 
 | # | Mundo | Escena | Interacción |
 |---|---|---|---|
-| 00 | PRESS START | **Nivel de plataformas original** (decisión de Andrés, sustituye al atardecer en la playa de la referencia): marcador, cielo azul, nubes, colinas escalonadas, suelo de piedra coralina, bloques `</>` y un "bug" que patrulla. Nada de Mario/Nintendo | START GAME (anclaje a 01), atajos (Proyectos, Habilidades, Contacto, CV), bloques que sueltan monedas, luna secreta |
+| 00 | PRESS START | **Nivel de plataformas original** (decisión de Andrés, sustituye al atardecer en la playa de la referencia): marcador, cielo azul, nubes, colinas escalonadas, suelo de piedra coralina, bloques `</>` y un "bug" que patrulla. Nada de Mario/Nintendo | START GAME (anclaje a 01), atajos (Proyectos, Habilidades, Contacto, CV), bloques que sueltan monedas, luna secreta; ← → ↑ en escritorio y cruceta táctil discreta sobre el suelo (solo pantallas táctiles) |
 | 01 | THE CREATOR | Habitación gamer: ventana nocturna, repisa, monitores con código, café | Diálogo de 4 pasos, `git commit` → FIRST COMMIT, ficha del jugador |
 | 02 | KNOWLEDGE UNLOCKED | Inventario | Seleccionar objeto → panel de detalle; el título → KNOWLEDGE UNLOCKED |
 | 03 | THE RIDER | Carretera con parallax (montañas, palmeras, señales) | Encender la moto: activa el parallax y el sonido → ROAD EXPLORER |
