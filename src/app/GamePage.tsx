@@ -1,8 +1,10 @@
 import { Fragment, type ComponentType } from "react";
 import { AchievementsModal } from "@/components/hud/AchievementsModal";
 import { BackToTop } from "@/components/hud/BackToTop";
+import { ConnectionStatus } from "@/components/hud/ConnectionStatus";
 import { Hud } from "@/components/hud/Hud";
 import { PauseMenu } from "@/components/hud/PauseMenu";
+import { SkipLink } from "@/components/hud/SkipLink";
 import { Toast } from "@/components/hud/Toast";
 import { WorldDivider } from "@/components/ui/WorldDivider";
 import { World00Start } from "@/components/worlds/World00Start";
@@ -33,8 +35,9 @@ const WORLD_COMPONENTS: readonly ComponentType[] = [
 export function GamePage() {
   return (
     <>
+      <SkipLink />
       <Hud />
-      <main>
+      <main id="contenido" tabIndex={-1} className="outline-none">
         {worlds.map((w) => {
           const World = WORLD_COMPONENTS[w.index];
           return (
@@ -49,6 +52,7 @@ export function GamePage() {
       <AchievementsModal />
       <BackToTop />
       <Toast />
+      <ConnectionStatus />
     </>
   );
 }

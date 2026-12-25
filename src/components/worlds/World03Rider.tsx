@@ -324,7 +324,7 @@ export function World03Rider() {
                 <TurnSign withArrow />
                 <Sprite name="palm" scale={4} />
                 <div className="flex flex-col items-center">
-                  <div className="border-[3px] border-white px-2 py-1.5 font-pixel text-[8px] whitespace-nowrap text-white" style={{ background: "#1f8a4a" }}>
+                  <div className="border-[3px] border-white px-2 py-1.5 font-pixel text-[8px] whitespace-nowrap text-white" style={{ background: "#1b7f44" }}>
                     {riderWorld.signNewDestination}
                   </div>
                   <div className="h-[46px] w-1.5" style={{ background: "#6a6a74" }} />

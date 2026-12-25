@@ -32,6 +32,34 @@ export const es = {
     /** Selector de idioma. */
     languageLabel: "IDIOMA",
     languageAria: "Cambiar idioma",
+    /** Enlace para teclado: salta el HUD y va al primer mundo. */
+    skipToContent: "Saltar al juego",
+  },
+  /** Páginas de estado (404 y sin conexión) y aviso de conexión del juego. */
+  statusPages: {
+    notFound: {
+      docTitle: "404 · Nivel no encontrado",
+      kicker: "GAME OVER · 404",
+      title: "NIVEL NO ENCONTRADO",
+      text: "Este mundo no existe (todavía). Vuelve al inicio y sigue la aventura.",
+      home: "VOLVER AL INICIO",
+      projects: "VER PROYECTOS",
+    },
+    offline: {
+      docTitle: "Sin conexión · ANDRÉS – THE ADVENTURE OF LIFE",
+      kicker: "SEÑAL PERDIDA",
+      title: "SIN CONEXIÓN",
+      text: "Andrés quedó en una isla sin internet. Cuando vuelva la conexión, la aventura continúa sola.",
+      retry: "REINTENTAR",
+      resume: "JUGAR SIN CONEXIÓN",
+      resumeNote: "Ya visitaste el juego: está guardado en este dispositivo.",
+      waiting: "Buscando señal…",
+    },
+    connection: {
+      offline: "SIN CONEXIÓN",
+      offlineNote: "Puedes seguir jugando",
+      online: "CONEXIÓN RECUPERADA",
+    },
   },
   hudUi,
   pauseMenuUi,

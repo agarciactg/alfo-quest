@@ -148,7 +148,7 @@ export function World06Traveler() {
           {/* Pase de abordar + pasos */}
           <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-[18px]">
             <div className="flex flex-col border-4 border-black bg-cream text-ink" style={{ boxShadow: "6px 6px 0 #000" }}>
-              <p className="m-0 border-b-4 border-black bg-red px-3.5 py-2.5 font-pixel text-[10px] text-white">{tw.pass.title}</p>
+              <p className="m-0 border-b-4 border-black bg-red-deep px-3.5 py-2.5 font-pixel text-[10px] text-white">{tw.pass.title}</p>
               <dl className="m-0 grid grid-cols-2 gap-3 p-3.5">
                 {tw.pass.fields.map((f) => (
                   <div key={f.term}>

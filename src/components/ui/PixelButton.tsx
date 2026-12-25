@@ -24,7 +24,7 @@ export type PixelShadow = "none" | "sm" | "md" | "lg";
 
 const TONES: Record<PixelTone, { bg: string; fg: string; border: string }> = {
   gold: { bg: "#ffd23f", fg: "#070d1f", border: "#000" },
-  red: { bg: "#e8412c", fg: "#fff", border: "#000" },
+  red: { bg: "#cf3620", fg: "#fff", border: "#000" },
   green: { bg: "#3cbf4a", fg: "#070d1f", border: "#000" },
   cream: { bg: "#f7f3e3", fg: "#070d1f", border: "#000" },
   cyan: { bg: "#3fd0ff", fg: "#070d1f", border: "#000" },

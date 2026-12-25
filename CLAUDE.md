@@ -58,7 +58,8 @@ Portafolio personal de **Andrés Alfonso García Álvarez** (Ingeniero Informát
 | cream | `#f7f3e3` | texto principal, bordes de panel |
 | muted | `#c9d0ee` / `#b8c0e0` | texto secundario |
 | gold | `#ffd23f` | monedas, logros, botones primarios |
-| red | `#e8412c` | START, cerrar, sombras de título |
+| red | `#e8412c` | sombras de título, bordes, acentos |
+| red-deep | `#cf3620` | fondo de START, cerrar y botones rojos con texto blanco (AA) |
 | blue | `#1f6fe0` | carrera, detalles |
 | cyan | `#3fd0ff` | foco, mundo 01 |
 | pink | `#ff3d8b` | gorro de natación, chips |
@@ -138,6 +139,12 @@ Todo el contenido (textos, proyectos, habilidades, logros, enlaces) vive en `src
 
 **HUD fijo**: nombre, mundo actual (ScrollTrigger), barra de 9 segmentos, logros x/8, sonido, música, volumen y MENÚ (pausa con todos los mundos y el modo reclutador).
 
+**404 y sin conexión**:
+- `app/global-not-found.tsx` (flag `experimental.globalNotFound`): 404 temática para todo el sitio. Se pinta fuera de los layouts del juego, con los tres idiomas; un script elige el del visitante (prefijo de la URL, luego `aq-lang`).
+- `app/(status)/offline/page.tsx`: página sin conexión (Andrés en un islote), misma técnica de idiomas. Reintenta sola al volver la red y ofrece "jugar sin conexión" si el juego está guardado.
+- `/sw.js` lo genera `app/sw.js/route.ts` con `src/lib/service-worker.ts`: guarda al instalarse las páginas de cada idioma, `/offline`, sus archivos de `/_next/static`, los sprites, las capturas y los CV. Páginas: primero la red; si falla, la copia guardada o `/offline`. Solo se registra en producción (`ServiceWorkerRegister`).
+- Aviso dentro del juego (`ConnectionStatus`): "SIN CONEXIÓN" mientras no hay red y "CONEXIÓN RECUPERADA" al volver.
+
 **Formulario de contacto**: déjalo preparado para un servicio externo (por ejemplo Formspree) con `NEXT_PUBLIC_FORM_ENDPOINT`. Si la variable no existe, abre `mailto:` con los datos del formulario. Nunca finjas que el mensaje se envió.
 
 ---
@@ -152,6 +159,6 @@ Al terminar **cada fase**: `npm run lint` y `npm run build` sin errores, revisa 
 4. **Mundos 03 y 04** (parallax con GSAP que se pausa con la moto apagada; confeti).
 5. **Mundos 05 y 06** (escena submarina y viaje en 6 pasos con transiciones `steps()`).
 6. **Mundos 07 y 08** (misiones, CV, contacto, formulario y créditos con la frase).
-7. **Pulido**: transiciones entre mundos, revisión de movimiento reducido, accesibilidad (teclado y lector de pantalla), Lighthouse ≥ 90 en Performance, Accessibility y SEO, y página 404 temática.
+7. **Pulido**: transiciones entre mundos, revisión de movimiento reducido, accesibilidad (teclado y lector de pantalla), Lighthouse ≥ 90 en Performance, Accessibility y SEO, y página 404 temática. Hecho: 404, modo sin conexión, enlace "Saltar al juego", contraste AA de los botones rojos (Lighthouse móvil 91/100/100/100, escritorio 100/100/100/100).
 
 Si algo de la referencia no se puede trasladar tal cual, propón la alternativa más cercana antes de cambiarlo.

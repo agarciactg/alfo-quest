@@ -1,35 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Pixelify_Sans, Press_Start_2P, Space_Grotesk } from "next/font/google";
 import { ContentProvider } from "@/context/ContentContext";
 import { GameProvider } from "@/context/GameContext";
 import { DEFAULT_LOCALE, HTML_LANG, LOCALES, LOCALE_STORAGE_KEY, OG_LOCALE, PREFIXED_LOCALES, localePath, type Locale } from "@/i18n/config";
 import { getContent } from "@/i18n";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { FONT_VARS } from "./fonts";
 import "./globals.css";
 
 // Carcasa común de las páginas de cada idioma: <html lang>, fuentes, metadatos
 // y proveedores. La usan app/(es)/layout.tsx (/) y app/[lang]/layout.tsx (/en, /pt).
-
-// Press Start 2P: HUD, etiquetas y botones · Pixelify Sans: títulos de mundo ·
-// Space Grotesk: texto de lectura.
-const pressStart = Press_Start_2P({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-press-start",
-  display: "swap",
-});
-
-const pixelify = Pixelify_Sans({
-  subsets: ["latin"],
-  variable: "--font-pixelify",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
 
 export function buildMetadata(locale: Locale): Metadata {
   const { profile, seo } = getContent(locale);
@@ -82,12 +62,13 @@ const REMEMBERED_LOCALE_SCRIPT = `try{var l=localStorage.getItem(${JSON.stringif
 
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
-    <html lang={HTML_LANG[locale]} className={`${pressStart.variable} ${pixelify.variable} ${spaceGrotesk.variable}`}>
+    <html lang={HTML_LANG[locale]} className={FONT_VARS}>
       <body className="font-body antialiased">
         {locale === DEFAULT_LOCALE && <script dangerouslySetInnerHTML={{ __html: REMEMBERED_LOCALE_SCRIPT }} />}
         <ContentProvider locale={locale} content={getContent(locale)}>
           <GameProvider>{children}</GameProvider>
         </ContentProvider>
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

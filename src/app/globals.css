@@ -11,6 +11,8 @@
   --color-muted-2: #b8c0e0;
   --color-gold: #ffd23f;
   --color-red: #e8412c;
+  /* Rojo para fondos con texto blanco (contraste AA 5:1); el rojo de marca queda para sombras y bordes. */
+  --color-red-deep: #cf3620;
   --color-blue: #1f6fe0;
   --color-cyan: #3fd0ff;
   --color-pink: #ff3d8b;
@@ -120,6 +122,14 @@
   .pixel-btn:active { transform: translate(3px, 3px); box-shadow: none; }
 
   .pixelated { image-rendering: pixelated; }
+
+  /* Páginas de estado (404, sin conexión): un bloque por idioma; el script
+     en línea pone data-l en <html>. Sin script se ve el español. */
+  [data-l-block] { display: none; }
+  html:not([data-l="en"]):not([data-l="pt"]) [data-l-block="es"],
+  html[data-l="en"] [data-l-block="en"],
+  html[data-l="pt"] [data-l-block="pt"] { display: block; }
+  [data-l-block] [hidden] { display: none !important; }
 
   .sprite-sheet {
     display: inline-block;

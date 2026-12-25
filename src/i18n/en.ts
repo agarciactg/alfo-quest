@@ -28,6 +28,32 @@ export const en: Content = {
     levelPrefix: "LEVEL",
     languageLabel: "LANGUAGE",
     languageAria: "Change language",
+    skipToContent: "Skip to the game",
+  },
+  statusPages: {
+    notFound: {
+      docTitle: "404 · Level not found",
+      kicker: "GAME OVER · 404",
+      title: "LEVEL NOT FOUND",
+      text: "This world doesn't exist (yet). Head back to the start and keep the adventure going.",
+      home: "BACK TO START",
+      projects: "SEE PROJECTS",
+    },
+    offline: {
+      docTitle: "Offline · ANDRÉS – THE ADVENTURE OF LIFE",
+      kicker: "SIGNAL LOST",
+      title: "YOU'RE OFFLINE",
+      text: "Andrés got stranded on an island with no internet. As soon as the connection is back, the adventure resumes on its own.",
+      retry: "TRY AGAIN",
+      resume: "PLAY OFFLINE",
+      resumeNote: "You've visited the game before: it's saved on this device.",
+      waiting: "Looking for signal…",
+    },
+    connection: {
+      offline: "OFFLINE",
+      offlineNote: "You can keep playing",
+      online: "BACK ONLINE",
+    },
   },
   hudUi: {
     ...es.hudUi,

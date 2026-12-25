@@ -72,10 +72,11 @@ function CodeScreen({ tokens, codeLen, typed, onTap }: CodeScreenProps) {
     <button
       type="button"
       onClick={onTap}
-      aria-label={`${ty.screenLabel} (${pct} %)`}
       className="code-sm relative box-border flex h-[168px] max-w-[300px] flex-[1_1_0] cursor-text flex-col items-start justify-start overflow-hidden px-3 py-2.5 text-left font-mono text-xs leading-[1.55] whitespace-pre text-sky"
       style={{ background: "#070d1f", border: "8px solid #1b1b22", boxShadow: "0 0 22px rgba(63,208,255,.35)" }}
     >
+      {/* Nombre accesible como texto oculto (no aria-label): el código visible es decorativo. */}
+      <span className="sr-only">{`${ty.screenLabel} (${pct} %)`}</span>
       <span aria-hidden="true" className="block w-full">
         {parts.map((tk, i) => (
           <span key={i} className={tk.c}>

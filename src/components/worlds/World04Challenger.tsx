@@ -82,7 +82,7 @@ export function World04Challenger() {
               className="flex h-11 items-center justify-center border-4 border-black"
               style={{ background: "repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 20px 20px" }}
             >
-              <span className="border-[3px] border-black px-2 py-1 font-pixel text-xs text-white" style={{ background: "#e8412c" }}>
+              <span className="border-[3px] border-black px-2 py-1 font-pixel text-xs text-white" style={{ background: "#cf3620" }}>
                 {challengerWorld.finishSign}
               </span>
             </div>
