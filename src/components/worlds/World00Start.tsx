@@ -5,9 +5,7 @@ import { AnimatedSprite } from "@/components/ui/AnimatedSprite";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
-import { secret } from "@/data/achievements";
-import { profile } from "@/data/profile";
-import { startWorld as sw, worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
 import { MOTION_QUERIES, gsap, useGSAP } from "@/lib/gsap";
 import { steppedHill } from "@/lib/scenery";
 import { StartPlayfield } from "./StartPlayfield";
@@ -19,7 +17,6 @@ import type { SpriteScale } from "@/lib/sprites";
 // elementos propios: bloques de código </>, piedra coralina de Cartagena, un
 // "bug" que patrulla y la luna secreta de siempre. Nada de Nintendo.
 
-const world = worlds[0];
 const CLOUDS: SpriteScale[] = [6, 4, 5, 4];
 const HILLS = [
   { w: 360, h: 150, fill: "#2f9a3e", edge: "#1f6e2b", className: "-left-10" },
@@ -37,6 +34,8 @@ const stoneRow = (offset: number): CSSProperties => ({
 const pad = (n: number, len: number) => String(n).padStart(len, "0");
 
 export function World00Start() {
+  const { secret, profile, startWorld: sw, worlds } = useContent();
+  const world = worlds[0];
   const g = useGame();
   const root = useRef<HTMLElement>(null);
   const [coins, setCoins] = useState(0);

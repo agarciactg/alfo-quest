@@ -29,7 +29,8 @@ const WORLD_COMPONENTS: readonly ComponentType[] = [
   World08NextLevel,
 ];
 
-export default function Home() {
+/** La página del juego (igual en todos los idiomas; los textos vienen de <ContentProvider>). */
+export function GamePage() {
   return (
     <>
       <Hud />

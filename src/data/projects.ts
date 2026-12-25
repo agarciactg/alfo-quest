@@ -176,4 +176,4 @@ export const projectsUi = {
   galleryNextAria: "Captura siguiente",
   galleryThumbsAria: "Capturas",
   locked: ["PRÓXIMA MISIÓN", "BLOQUEADA"],
-} as const;
+};

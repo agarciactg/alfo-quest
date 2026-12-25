@@ -2,7 +2,8 @@
 // sacar al visitante del juego. mailto:, anclas (#nivel-0x) y la descarga del
 // CV se quedan como están.
 
-export const NEW_TAB_NOTE = " (se abre en una pestaña nueva)";
+// La nota para lectores de pantalla ("se abre en una pestaña nueva") está en el
+// contenido de cada idioma: content.common.newTabNote.
 
 export const isExternal = (href: string) => /^https?:\/\//i.test(href);
 

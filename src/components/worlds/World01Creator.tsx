@@ -1,19 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelPanel } from "@/components/ui/PixelPanel";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
-import { creatorWorld, worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
+import type { Content } from "@/i18n/es";
 import { canUseGameKey } from "@/lib/keyboard";
 import { starField } from "@/lib/scenery";
 
 // NIVEL 01 · THE CREATOR — habitación gamer (referencia: sección #nivel-01).
 // Interacciones: `git commit` → FIRST COMMIT; diálogo de 4 pasos.
 
-const world = worlds[1];
 const WINDOW_STARS = starField(101, 14, 62);
 const SHELF_BOOKS = [
   [12, 38, "#e8412c"],
@@ -26,8 +26,7 @@ const SHELF_BOOKS = [
 
 /** Código del monitor como tramos de texto con color (para escribirlo letra a letra). */
 type Token = { t: string; c?: string };
-const TOKENS: Token[] = (() => {
-  const { keyword, variable, fields } = creatorWorld.code;
+function buildTokens({ keyword, variable, fields }: Content["creatorWorld"]["code"]): Token[] {
   const out: Token[] = [{ t: keyword, c: "text-pink" }, { t: ` ${variable} = {\n` }];
   for (const f of fields) {
     out.push({ t: `  ${f.key}: ` });
@@ -44,20 +43,20 @@ const TOKENS: Token[] = (() => {
   }
   out.push({ t: "};" });
   return out;
-})();
-const CODE_LEN = TOKENS.reduce((n, tk) => n + tk.t.length, 0);
-const ty = creatorWorld.typing;
+}
 
 interface CodeScreenProps {
+  tokens: Token[];
+  codeLen: number;
   typed: number;
   onTap: () => void;
 }
 
 /** Los primeros `n` caracteres del código, conservando el color de cada tramo. */
-function visibleTokens(n: number): Token[] {
+function visibleTokens(tokens: Token[], n: number): Token[] {
   const out: Token[] = [];
   let left = n;
-  for (const tk of TOKENS) {
+  for (const tk of tokens) {
     if (left <= 0) break;
     out.push({ t: tk.t.slice(0, left), c: tk.c });
     left -= tk.t.length;
@@ -65,9 +64,10 @@ function visibleTokens(n: number): Token[] {
   return out;
 }
 
-function CodeScreen({ typed, onTap }: CodeScreenProps) {
-  const parts = visibleTokens(typed);
-  const pct = Math.round((typed / CODE_LEN) * 100);
+function CodeScreen({ tokens, codeLen, typed, onTap }: CodeScreenProps) {
+  const ty = useContent().creatorWorld.typing;
+  const parts = visibleTokens(tokens, typed);
+  const pct = Math.round((typed / codeLen) * 100);
   return (
     <button
       type="button"
@@ -99,6 +99,12 @@ function CodeScreen({ typed, onTap }: CodeScreenProps) {
 
 export function World01Creator() {
   const g = useGame();
+  const { worlds, creatorWorld } = useContent();
+  const world = worlds[1];
+  const ty = creatorWorld.typing;
+  /** Código del monitor (en el idioma de la página) y su longitud total. */
+  const tokens = useMemo(() => buildTokens(creatorWorld.code), [creatorWorld.code]);
+  const CODE_LEN = useMemo(() => tokens.reduce((n, tk) => n + tk.t.length, 0), [tokens]);
   const root = useRef<HTMLElement>(null);
   const [dlg, setDlg] = useState(0);
   const [typedRaw, setTyped] = useState(0);
@@ -123,25 +129,26 @@ export function World01Creator() {
     typedRef.current = next;
     setTyped(next);
     sfxRef.current(next >= CODE_LEN ? "coin" : "step");
-  }, []);
+  }, [CODE_LEN]);
 
   // Teclado: cualquier letra o número escribe código con el mundo 01 a la vista.
   useEffect(() => {
     const section = root.current;
     if (!section) return;
+    const charsPerKey = ty.charsPerKey;
     let active = false;
     const io = new IntersectionObserver(([e]) => (active = e.intersectionRatio >= 0.3), { threshold: [0, 0.3, 0.6] });
     io.observe(section);
     const down = (e: KeyboardEvent) => {
       if (!active || e.repeat || e.key.length !== 1 || e.key === " " || !canUseGameKey(e)) return;
-      type(ty.charsPerKey);
+      type(charsPerKey);
     };
     window.addEventListener("keydown", down);
     return () => {
       io.disconnect();
       window.removeEventListener("keydown", down);
     };
-  }, [type]);
+  }, [type, ty.charsPerKey]);
 
   const commit = () => {
     g.unlock("commit");
@@ -236,7 +243,7 @@ export function World01Creator() {
 
             {/* Monitores */}
             <div className="absolute inset-x-[6%] bottom-24 flex items-end justify-center gap-3.5">
-              <CodeScreen typed={typed} onTap={() => type(ty.charsPerTap)} />
+              <CodeScreen tokens={tokens} codeLen={CODE_LEN} typed={typed} onTap={() => type(ty.charsPerTap)} />
               <div
                 className="box-border flex h-[140px] max-w-[240px] flex-[1_1_0] flex-col justify-between gap-2 p-2.5"
                 style={{ background: "#070d1f", border: "8px solid #1b1b22" }}

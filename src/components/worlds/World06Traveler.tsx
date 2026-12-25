@@ -6,7 +6,8 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
-import { travelerWorld as tw, worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
+import { fmt } from "@/i18n/format";
 import type { SpriteScale } from "@/lib/sprites";
 import { PARAMO_MOUNTAINS } from "@/lib/travelerTerrain";
 
@@ -17,14 +18,15 @@ import { PARAMO_MOUNTAINS } from "@/lib/travelerTerrain";
 // `transform` (regla del proyecto: solo transform/opacity): la escena es un
 // contenedor de consulta y `cqw` equivale al mismo porcentaje del ancho.
 
-const world = worlds[6];
-const LAST = tw.steps.length - 1;
 const CLOUDS: SpriteScale[] = [4, 6, 3, 5];
 const BASE_BOTTOM = 80;
 
 const pct = (v: string) => parseFloat(v);
 
 export function World06Traveler() {
+  const { worlds, travelerWorld: tw } = useContent();
+  const world = worlds[6];
+  const LAST = tw.steps.length - 1;
   const g = useGame();
   const [trip, setTrip] = useState(0);
 
@@ -175,7 +177,7 @@ export function World06Traveler() {
             </ol>
 
             <p className="sr-only" aria-live="polite">
-              {`Paso ${trip + 1} de ${tw.steps.length}: ${tw.steps[trip]}`}
+              {fmt(tw.stepStatus, { n: trip + 1, total: tw.steps.length, step: tw.steps[trip] })}
             </p>
 
             <div className="flex gap-2.5">

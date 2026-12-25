@@ -5,9 +5,8 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
-import { projects, projectsUi, type Project } from "@/data/projects";
-import { worlds } from "@/data/worlds";
-import { NEW_TAB_NOTE } from "@/lib/links";
+import { useContent } from "@/context/ContentContext";
+import type { Project } from "@/data/projects";
 
 // NIVEL 07 · MY PROJECTS — selección de misiones (referencia: sección #nivel-07).
 // Abrir una misión muestra su detalle y desbloquea PROJECT BUILDER.
@@ -16,9 +15,10 @@ import { NEW_TAB_NOTE } from "@/lib/links";
 // móvil el detalle queda debajo de las 4 tarjetas y si no, no se vería) y al
 // cerrarla vuelve a la tarjeta.
 
-const world = worlds[7];
 
 export function World07Projects() {
+  const { worlds, projects, projectsUi } = useContent();
+  const world = worlds[7];
   const g = useGame();
   const [openId, setOpenId] = useState<Project["id"] | null>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -154,6 +154,7 @@ export function World07Projects() {
 
 /** Galería de capturas de una misión: ◀ ▶, miniaturas y flechas del teclado. */
 function Gallery({ project }: { project: Project }) {
+  const { projectsUi, common } = useContent();
   const g = useGame();
   const [index, setIndex] = useState(0);
   const shots = project.screenshots;
@@ -205,7 +206,7 @@ function Gallery({ project }: { project: Project }) {
             className="block aspect-video w-full border-[3px] border-black bg-[#d8d2c2] object-cover object-top"
             style={{ animation: "pop .25s steps(3)" }}
           />
-          <span className="sr-only">{NEW_TAB_NOTE}</span>
+          <span className="sr-only">{common.newTabNote}</span>
         </a>
         {many && (
           <>

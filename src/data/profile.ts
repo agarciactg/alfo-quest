@@ -70,4 +70,4 @@ export const seo = {
    * [POR COMPLETAR: dominio final en Vercel] → definir NEXT_PUBLIC_SITE_URL.
    */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? null,
-} as const;
+};

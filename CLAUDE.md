@@ -101,6 +101,14 @@ public/  cv/CV-Andres-Garcia.pdf · proyectos/inverco.webp · sprites/
 
 Todo el contenido (textos, proyectos, habilidades, logros, enlaces) vive en `src/data/*.ts`, tipado. Los componentes no tienen textos de contenido escritos a mano.
 
+### Idiomas (i18n)
+
+- Español en `/`, inglés en `/en` y portugués de Brasil en `/pt` (`src/i18n/config.ts`). Cada idioma es una página estática: `app/(es)/` y `app/[lang]/` comparten `app/shell.tsx` (`<html lang>`, metadatos, hreflang) y `app/GamePage.tsx`.
+- `src/data/*.ts` es la fuente en español; `src/i18n/es.ts` lo reúne en un paquete `Content`. `src/i18n/en.ts` y `src/i18n/pt.ts` tienen la misma forma: toman la estructura del español (colores, enlaces, imágenes) y sustituyen solo los textos (`withTexts`).
+- Los componentes leen los textos con `useContent()` (`src/context/ContentContext.tsx`); el servidor solo envía al navegador el idioma de la página. **Todo texto nuevo se añade en los tres idiomas** (TypeScript avisa si falta en `en.ts` o `pt.ts`).
+- Selector de idioma en el HUD (desplegable) y en el menú de pausa; conserva el mundo actual y recuerda la elección (`localStorage` `aq-lang`).
+- CV por idioma: `public/cv/CV-Andres-Garcia.pdf`, `-EN.pdf` y `-PT.pdf`, generados desde `scripts/cv/*.html`.
+
 ---
 
 ## 7. Datos clave

@@ -3,8 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useGame } from "@/context/GameContext";
-import { profile } from "@/data/profile";
-import { nextLevelWorld } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
 
 // Formulario "PLAYER 2" del mundo 08 (CLAUDE.md §8):
 // - Con NEXT_PUBLIC_FORM_ENDPOINT (p. ej. Formspree) se envía de verdad por POST.
@@ -12,7 +11,6 @@ import { nextLevelWorld } from "@/data/worlds";
 // Nunca se muestra "enviado" si el envío no ocurrió.
 
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() || null;
-const f = nextLevelWorld.form;
 
 type Status = "idle" | "sending" | "sent" | "error" | "mailto";
 
@@ -20,6 +18,8 @@ const inputCls = "border-[3px] border-black bg-white p-3 text-base text-ink";
 const labelCls = "font-pixel text-[9px]";
 
 export function ContactForm() {
+  const { profile, nextLevelWorld } = useContent();
+  const f = nextLevelWorld.form;
   const g = useGame();
   const [status, setStatus] = useState<Status>("idle");
 

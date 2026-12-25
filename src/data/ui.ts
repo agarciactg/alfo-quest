@@ -13,7 +13,7 @@ export const hudUi = {
   musicOff: "MÚSICA: OFF",
   volumeLabel: "VOL",
   menuLabel: "☰ MENÚ",
-} as const;
+};
 
 export const pauseMenuUi = {
   dialogAria: "Menú de pausa",
@@ -29,16 +29,16 @@ export const pauseMenuUi = {
   ],
   cvLabel: "▼ CV PDF",
   cvColor: "#ff8a4c",
-} as const;
+};
 
 export const achievementsUi = {
   dialogAria: "Logros",
   title: "LOGROS",
   closeLabel: "✕ CERRAR",
-} as const;
+};
 
 export const backToTopUi = {
   label: "▲ TOP",
   aria: "Volver al inicio de la página",
   anchor: "nivel-00",
-} as const;
+};

@@ -3,12 +3,12 @@
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
-import { achievements, secret } from "@/data/achievements";
-import { achievementsUi } from "@/data/ui";
+import { useContent } from "@/context/ContentContext";
 
 // Modal de logros: los 8 logros (encendidos/apagados) y el secreto de la luna.
 
 export function AchievementsModal() {
+  const { achievements, secret, achievementsUi } = useContent();
   const g = useGame();
 
   return (

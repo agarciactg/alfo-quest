@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!--
+  Fuente de public/cv/CV-Andres-Garcia-EN.pdf (CV descargable de /en).
+  Traducción de scripts/cv/CV-Andres-Garcia.html (mismo estilo). Sin teléfono ni foto.
+  Regenerar:
+    google-chrome --headless=new --no-pdf-header-footer \
+      --print-to-pdf=public/cv/CV-Andres-Garcia-EN.pdf scripts/cv/CV-Andres-Garcia-EN.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andrés García Álvarez · CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Lato", "Carlito", "Liberation Sans", Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1d2233; }
+  h1 { margin: 0; font-size: 23pt; letter-spacing: .5px; color: #0e1530; }
+  .role { margin: 2px 0 6px; font-size: 11.5pt; font-weight: 700; color: #1f6fe0; }
+  .contact { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 9pt; color: #3a4260; }
+  .contact a { color: inherit; text-decoration: none; }
+  .profile { margin: 10px 0 4px; text-align: justify; }
+  h2 { margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2.5px solid #0e1530; font-size: 11.5pt; letter-spacing: 1px; text-transform: uppercase; color: #0e1530; }
+  .grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 0 22px; }
+  .item { margin-bottom: 10px; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .org { font-weight: 700; color: #1f6fe0; font-size: 10.4pt; }
+  .meta { font-size: 8.6pt; color: #5a6280; white-space: nowrap; }
+  .pos { font-weight: 700; }
+  .sub { margin: 2px 0 0; font-size: 9pt; color: #3a4260; }
+  ul { margin: 3px 0 0; padding-left: 15px; }
+  li { margin-bottom: 2px; }
+  li b { color: #0e1530; }
+  .tag { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid #1f6fe0; border-radius: 3px; font-size: 7.4pt; font-weight: 700; color: #1f6fe0; vertical-align: 1px; }
+  .stack { margin-top: 2px; font-size: 8.7pt; color: #3a4260; }
+  .skills dt { margin-top: 5px; font-weight: 700; color: #0e1530; font-size: 9pt; }
+  .skills dd { margin: 1px 0 0; font-size: 9pt; }
+  dl { margin: 0; }
+  .page2 { margin-top: 4px; }
+  .page2 h2 { break-after: avoid; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
+  .projects .item { margin-bottom: 14px; }
+  aside h2 { margin-top: 12px; }
+  .footer { margin-top: 10px; font-size: 8pt; color: #8a90a8; text-align: right; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Andrés García Álvarez</h1>
+    <p class="role">Full Stack Developer · Generative AI Integration · Backend Specialist</p>
+    <div class="contact">
+      <span>Cartagena, Colombia</span>
+      <a href="mailto:agarciactg@gmail.com">agarciactg@gmail.com</a>
+      <a href="https://github.com/agarciactg">github.com/agarciactg</a>
+      <a href="https://www.linkedin.com/in/agarciactg/">linkedin.com/in/agarciactg</a>
+    </div>
+    <p class="profile">Full Stack Developer with over 5 years of experience building scalable, secure and highly available systems. Specialized in Python (Django, Django REST Framework, FastAPI) and JavaScript/TypeScript (Node.js, React, Next.js), with a focus on APIs and microservice architectures. Active adopter of generative AI: LLM integration (OpenAI, Anthropic Claude), RAG (Retrieval-Augmented Generation) implementation and AI-driven workflow automation. Focused on bringing to market products that combine robust backends with cutting-edge AI capabilities.</p>
+  </header>
+
+  <div class="grid">
+    <main>
+      <h2>Work experience</h2>
+
+      <div class="item">
+        <div class="item-head"><span class="org">AuditBrain</span><span class="meta">Jun 2026 – Present · Remote (Bogotá, Colombia)</span></div>
+        <div class="pos">Full Stack Developer <span class="sub" style="font-weight:400">· full-time</span></div>
+        <ul>
+          <li><b>APIs and backend:</b> RESTful APIs with Python, Django and Django REST Framework, prioritizing scalability, maintainability and security; asynchronous tasks and background processing with Celery and Redis.</li>
+          <li><b>Modern frontend:</b> web interfaces with React, Next.js, TypeScript and Tailwind CSS.</li>
+          <li><b>Data and performance:</b> relational database modeling in PostgreSQL, optimizing queries and platform performance.</li>
+          <li><b>Applied AI:</b> integration of third-party services and LLM-based solutions to automate processes and improve operational efficiency.</li>
+          <li><b>DevOps:</b> containerization with Docker and Docker Compose across development, testing and production; improvements to deployments and continuous integration (CI/CD).</li>
+          <li><b>Quality and collaboration:</b> work with product, QA and design; code reviews, Git best practices and agile methodologies; troubleshooting and resolving production incidents.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><span class="org">IMGINESAPPS</span><span class="meta">Jun 2025 – Mar 2026 · Remote, Colombia</span></div>
+        <div class="pos">Full Stack Developer</div>
+        <ul>
+          <li><b>Data and services:</b> solutions with Python, Django and GraphQL; building dynamic endpoints and working with PostgreSQL.</li>
+          <li><b>Data and performance:</b> modeling and optimizing PostgreSQL queries to improve performance.</li>
+          <li><b>Modern frontend:</b> dynamic interfaces with React, Next.js, TypeScript and Tailwind CSS.</li>
+          <li><b>DevOps and environments:</b> containerizing services with Docker and Docker Compose to ensure consistency between development and production; active improvement of CI/CD pipelines.</li>
+          <li><b>Quality and teamwork:</b> ongoing collaboration with QA and product to define, validate and deliver business-oriented features.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><span class="org">LSV-TECH</span><span class="meta">Feb 2021 – Jun 2025 · Cartagena, Colombia</span></div>
+        <div class="pos">Software Developer</div>
+        <p class="sub">Computer Engineer · Feb 2023 – Jun 2025</p>
+        <ul>
+          <li><b>Full stack development:</b> web platforms for document management and audits with React, Node.js and PostgreSQL.</li>
+          <li><b>APIs and backend:</b> design and implementation of REST APIs with Django REST Framework, optimizing performance and response times.</li>
+          <li><b>Data and services:</b> solutions with Python, Django and GraphQL; building dynamic endpoints and working with PostgreSQL.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head"><span class="org">Freelance</span><span class="meta">Feb 2020 – Jan 2021 · Cartagena, Colombia</span></div>
+        <div class="pos">Programmer</div>
+        <ul>
+          <li>Python scripts and solutions using object-oriented programming (OOP), focused on clean, reusable and scalable code for process automation.</li>
+        </ul>
+      </div>
+
+    </main>
+
+    <aside>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Backend</dt>
+        <dd>Python · FastAPI · Django · Django REST Framework · GraphQL · Node.js · Celery · Redis · Microservices</dd>
+        <dt>Frontend</dt>
+        <dd>React · Next.js · TypeScript · JavaScript (ES6) · HTML5 · CSS · Tailwind CSS · Bootstrap · Ant Design</dd>
+        <dt>Generative AI</dt>
+        <dd>LLM integration (OpenAI, Anthropic Claude) · RAG · AI workflow automation</dd>
+        <dt>Databases</dt>
+        <dd>PostgreSQL · MySQL · SQLite · MongoDB</dd>
+        <dt>DevOps</dt>
+        <dd>Docker · Docker Compose · Linux · Azure · CI/CD · Git (GitHub, GitLab) · Bitbucket</dd>
+        <dt>Testing and QA</dt>
+        <dd>Unit testing · Mock · Web scraping</dd>
+        <dt>Methodology</dt>
+        <dd>Scrum · Jira · Monday</dd>
+      </dl>
+
+      <h2>Education</h2>
+      <div class="item">
+        <div class="pos">Computer Engineering</div>
+        <div class="org" style="font-size:9.4pt">Corporación Universitaria Autónoma de Nariño (Aunar)</div>
+        <div class="meta">Feb 2020 – Mar 2025 · Cartagena, Colombia</div>
+        <p class="sub">Thesis: enrollment management system for public institutions, streamlining processes and improving access to academic information.</p>
+      </div>
+      <div class="item">
+        <div class="pos">Technical degree in Computer Systems</div>
+        <div class="org" style="font-size:9.4pt">Cedesarrollo Comfenalco</div>
+        <div class="meta">Feb 2019 – Jul 2020 · Cartagena, Colombia</div>
+        <p class="sub">Final project: web platform for managing a company's employees.</p>
+      </div>
+
+      <div style="break-inside: avoid">
+        <h2>Languages</h2>
+        <p style="margin:0"><b>Spanish:</b> native<br><b>English:</b> B2 (CEFR) · Open English</p>
+      </div>
+
+    </aside>
+  </div>
+
+  <section class="page2">
+    <h2>Featured projects</h2>
+    <div class="projects">
+
+      <div class="item">
+        <div><span class="org">MareApp</span><span class="tag">HACKATHON</span></div>
+        <p class="sub">Directory of informal street vendors in Cartagena. Startup Week Cartagena Hackathon, Challenge 1 “Turismo con sello local” (tourism with a local seal).</p>
+        <ul>
+          <li>Winner of Challenge 1 with 80/100 in the official evaluation; finalist among the three challenge winners. Team of 5 people.</li>
+          <li>Vendor sign-up and verification, QR scanner, Google Maps map and an AI virtual assistant (Claude).</li>
+        </ul>
+        <div class="stack">Stack: FastAPI, MongoDB, Pydantic, JWT, Docker · React, TypeScript, Vite, Firebase</div>
+      </div>
+
+      <div class="item">
+        <div><span class="org">Fisio Elite</span><span class="tag">FULL STACK</span></div>
+        <p class="sub">Management system for patients, therapists, appointments and payments.</p>
+        <ul>
+          <li>Modular API (authentication, patients, therapists, appointments, payments and dashboard); day, week and month schedule; export to PDF and Excel.</li>
+        </ul>
+        <div class="stack">Stack: FastAPI, SQLAlchemy async, PostgreSQL, Alembic, JWT, Docker · React, TypeScript, Vite, Ant Design, Tailwind CSS</div>
+      </div>
+
+      <div class="item">
+        <div><span class="org">Vortex · Orbidi Ticketing System</span><span class="tag">FULL STACK + AI</span></div>
+        <p class="sub">Collaborative incident management platform with an AI assistant.</p>
+        <ul>
+          <li>Drag-and-drop Kanban, real-time notifications (WebSockets + Redis Pub/Sub), Gemini assistant (tool calling), Google OAuth 2.0 and JWT; tests with Pytest.</li>
+        </ul>
+        <div class="stack">Stack: FastAPI, SQLAlchemy async, PostgreSQL, Alembic, Redis, Docker · Next.js, Ant Design, Tailwind CSS, Zustand, TanStack Query</div>
+      </div>
+
+      <div class="item">
+        <div><span class="org">InverColombia</span><span class="tag">FULL STACK</span></div>
+        <p class="sub">Admin dashboard with restaurant search via Google Places.</p>
+        <div class="stack">Stack: Django, PostgreSQL, Redis, Docker · React, Material-UI, Chart.js</div>
+      </div>
+    </div>
+      <h2>Beyond code</h2>
+      <p style="margin:0">Motorcycling, running (Media Maratón del Mar 21K half marathon, Cartagena 2026), swimming and travel.</p>
+  </section>
+</body>
+</html>

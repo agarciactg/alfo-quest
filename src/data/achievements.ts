@@ -39,8 +39,4 @@ export const secret = {
   toastName: "LA LUNA GUARDA UNA MONEDA",
   modalText: "★ SECRETO ENCONTRADO: LA LUNA GUARDA UNA MONEDA EXTRA.",
   triggerLabel: "Luna (¿un secreto?)",
-} as const;
-
-export function getAchievement(id: AchievementId): Achievement | undefined {
-  return achievements.find((a) => a.id === id);
-}
+};

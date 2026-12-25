@@ -1,6 +1,8 @@
 // Mundos del juego y su contenido. Textos literales de
 // docs/diseno/referencia-juego.dc.html (renderVals() y el HTML).
 
+import type { SpriteName } from "@/lib/sprites";
+
 export interface WorldMeta {
   index: number;
   /** "00".."08" */
@@ -37,8 +39,6 @@ export const worlds: readonly WorldMeta[] = [
 
 export const WORLD_COUNT = worlds.length;
 
-export const worldKicker = (w: WorldMeta) => `NIVEL ${w.num}`;
-
 /* ---------------------------------------------------------------
    Mundo 00 · PRESS START
    --------------------------------------------------------------- */
@@ -69,7 +69,7 @@ export const startWorld = {
   /** Marcador decorativo de la pantalla de inicio (estilo plataformas de 8 bits). */
   scoreboard: { player: "ANDRÉS", world: "MUNDO", worldValue: "0-0", year: "AÑO", yearValue: "2026" },
   /** Bloques flotantes: "code" suelta una moneda y queda vacío; "stone" se rompe y suelta una moneda. */
-  blocks: ["code", "stone", "code", "stone", "code"],
+  blocks: ["code", "stone", "code", "stone", "code"] as ("code" | "stone")[],
   codeBlockLabel: "Golpear el bloque de código",
   emptyBlockLabel: "Bloque de código vacío",
   stoneBlockLabel: "Romper el bloque de piedra",
@@ -77,7 +77,7 @@ export const startWorld = {
   /** Solo se muestra con ratón/teclado (pointer: fine). */
   controlsLabel: "TECLADO ▸",
   controlsHint: "◀ ▶ MOVER · ▲ SALTAR · ▼ SEGUIR",
-} as const;
+};
 
 /* ---------------------------------------------------------------
    Mundo 01 · THE CREATOR
@@ -130,7 +130,7 @@ export const creatorWorld = {
   ],
   dialogNext: "▼ SIGUIENTE",
   dialogRepeat: "↺ REPETIR",
-} as const;
+};
 
 /* ---------------------------------------------------------------
    Mundo 02 · KNOWLEDGE UNLOCKED  (objetos en skills.ts)
@@ -144,7 +144,7 @@ export const knowledgeWorld = {
   completeLabel: "¡INVENTARIO COMPLETO!",
   controlsLabel: "TECLADO ▸",
   controlsHint: "TAB PARA ENTRAR · ◀ ▶ ▲ ▼ PARA ELEGIR",
-} as const;
+};
 
 /* ---------------------------------------------------------------
    Mundo 03 · THE RIDER
@@ -179,7 +179,7 @@ export const riderWorld = {
     { title: "LA MISIÓN", text: "Salir a la vía, tomar curvas entre montañas y descubrir lugares recorriendo carreteras." },
     { title: "EL EQUIPO", text: "Casco integral, guantes y ganas de aventura. Siempre con seguridad." },
   ],
-} as const;
+};
 
 /* ---------------------------------------------------------------
    Mundo 04 · THE CHALLENGER
@@ -194,14 +194,14 @@ export const challengerWorld = {
   celebrateAlt: "Andrés celebrando en la meta con los brazos arriba",
   medals: [
     {
-      sprite: "medal",
+      sprite: "medal" as SpriteName,
       alt: "Medalla de bronce de 21 kilómetros",
       badge: "★ LOGRO DESBLOQUEADO",
       title: "21K · Media Maratón del Mar",
       detail: "Cartagena · 2026 · Dorsal 887 · Meta frente a la Torre del Reloj",
     },
     {
-      sprite: "medal_g",
+      sprite: "medal_g" as SpriteName,
       alt: "Medalla dorada de 5 kilómetros",
       badge: "★ LOGRO DESBLOQUEADO",
       title: "5K · Carrera 2026",
@@ -210,7 +210,7 @@ export const challengerWorld = {
   ],
   quote: "“He conseguido medallas y metas que alguna vez pensé que serían imposibles.”",
   values: "DISCIPLINA · CONSTANCIA · SUPERACIÓN",
-} as const;
+};
 
 /* ---------------------------------------------------------------
    Mundo 05 · THE WATER WORLD
@@ -235,7 +235,7 @@ export const waterWorld = {
     bubblesLabel: "BURBUJAS",
     turboLabel: "TURBO",
   },
-} as const;
+};
 
 /* ---------------------------------------------------------------
    Mundo 06 · THE WORLD TRAVELER  (lógica de renderVals: trip 0..5)
@@ -268,6 +268,8 @@ export const travelerWorld = {
     "Despegamos entre las nubes",
     "Nuevo destino descubierto",
   ],
+  /** Estado para lectores de pantalla: {n}, {total} y {step}. */
+  stepStatus: "Paso {n} de {total}: {step}",
   backLabel: "◀ ATRÁS",
   nextLabel: "SIGUIENTE ▶",
   restartLabel: "↺ OTRO VIAJE",
@@ -291,7 +293,7 @@ export const travelerWorld = {
   ],
   /** Posición del viajero por paso. */
   travelerLeft: ["14%", "28%", "44%", "56%", "56%", "56%"],
-} as const;
+};
 
 /* ---------------------------------------------------------------
    Mundo 07 · MY PROJECTS  (misiones en projects.ts)
@@ -331,12 +333,12 @@ export const nextLevelWorld = {
   },
   closingPhrase: "“No todo en la vida es alegría, también hay enyucados y caballitos.”",
   closingSprites: [
-    { sprite: "alegria", label: "ALEGRÍA", alt: "Alegría, dulce cartagenero" },
-    { sprite: "enyucado", label: "ENYUCADO", alt: "Enyucado" },
-    { sprite: "caballito", label: "CABALLITO", alt: "Caballito de papaya" },
+    { sprite: "alegria" as SpriteName, label: "ALEGRÍA", alt: "Alegría, dulce cartagenero" },
+    { sprite: "enyucado" as SpriteName, label: "ENYUCADO", alt: "Enyucado" },
+    { sprite: "caballito" as SpriteName, label: "CABALLITO", alt: "Caballito de papaya" },
   ],
   /** Desfile de personajes de los créditos (decorativo). */
-  creditSprites: ["dev", "rider", "runner", "swim_front", "travel", "pro"],
+  creditSprites: ["dev", "rider", "runner", "swim_front", "travel", "pro"] as SpriteName[],
   finalPhrase: "LA VIDA ES UNA AVENTURA Y SIEMPRE EXISTE UN NUEVO NIVEL POR DESBLOQUEAR.",
   backToStart: "CONTINUE? ▶ VOLVER AL INICIO",
-} as const;
+};

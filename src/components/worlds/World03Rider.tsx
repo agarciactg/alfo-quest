@@ -7,7 +7,7 @@ import { PixelPanel } from "@/components/ui/PixelPanel";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
-import { riderWorld, worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
 import { MOTION_QUERIES, gsap, useGSAP } from "@/lib/gsap";
 import { canUseGameKey } from "@/lib/keyboard";
 import { HILLS, MOUNTAINS, type TerrainLayer } from "@/lib/riderTerrain";
@@ -22,7 +22,6 @@ import type { SpriteScale } from "@/lib/sprites";
 // ◀ frena, ▲ caballito. Móvil: botones que se pueden mantener pulsados.
 // Velocidad y distancia se escriben en el DOM por ref (sin re-render por frame).
 
-const world = worlds[3];
 const CLOUDS: SpriteScale[] = [4, 3, 5, 4];
 /** Duración de una vuelta completa (-50 % del ancho) por capa, como en la referencia. */
 const SPEEDS = { clouds: 60, mountains: 40, hills: 18, front: 10 } as const;
@@ -41,7 +40,6 @@ const SETTLE = 25; // hacia crucero sin tocar nada
 /** El cuentakilómetros va acelerado para que se vea avanzar. */
 const DISTANCE_FACTOR = 30;
 const WHEELIE_MS = 700;
-const dr = riderWorld.drive;
 
 function Terrain({ layer }: { layer: TerrainLayer }) {
   return (
@@ -60,6 +58,7 @@ function Terrain({ layer }: { layer: TerrainLayer }) {
 }
 
 function TurnSign({ withArrow }: { withArrow: boolean }) {
+  const { riderWorld } = useContent();
   return (
     <div className="flex flex-col items-center">
       <div className="flex size-9 rotate-45 items-center justify-center border-4 border-black" style={{ background: "#ffc400" }}>
@@ -80,6 +79,9 @@ function Rock({ shadow }: { shadow: boolean }) {
 }
 
 export function World03Rider() {
+  const { worlds, riderWorld } = useContent();
+  const world = worlds[3];
+  const dr = riderWorld.drive;
   const g = useGame();
   const [riding, setRiding] = useState(false);
   const [moving, setMoving] = useState(false);

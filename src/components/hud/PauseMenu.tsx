@@ -3,14 +3,14 @@
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { useGame } from "@/context/GameContext";
-import { profile } from "@/data/profile";
-import { pauseMenuUi } from "@/data/ui";
-import { worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 // Menú de pausa: todos los mundos + modo reclutador (proyectos, habilidades,
 // contacto, CV, GitHub, LinkedIn).
 
 export function PauseMenu() {
+  const { profile, pauseMenuUi, worlds, common } = useContent();
   const g = useGame();
   const close = g.closePanel;
 
@@ -37,6 +37,9 @@ export function PauseMenu() {
           </a>
         ))}
       </nav>
+
+      <p className="m-0 font-pixel text-[9px] text-sky">{common.languageLabel}</p>
+      <LanguageSwitcher variant="menu" />
 
       <p className="m-0 font-pixel text-[9px] text-sky">{pauseMenuUi.recruiterTitle}</p>
       <div className="flex flex-wrap gap-2">

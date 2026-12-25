@@ -4,15 +4,15 @@ import { useEffect, useRef } from "react";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
-import { profile } from "@/data/profile";
-import { hudUi } from "@/data/ui";
-import { worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useWorldTracker } from "@/hooks/useWorldTracker";
 
 // HUD fijo: nombre, mundo actual (ScrollTrigger), barra de 9 segmentos,
 // logros x/8, sonido, música, volumen y MENÚ.
 
 export function Hud() {
+  const { profile, hudUi, worlds } = useContent();
   const g = useGame();
   const ref = useRef<HTMLElement>(null);
   useWorldTracker(g.setWorld);
@@ -100,6 +100,7 @@ export function Hud() {
               </label>
             </>
           )}
+          <LanguageSwitcher variant="hud" />
           <PixelButton tone="gold" onClick={() => g.openPanel("menu")} aria-haspopup="dialog">
             {hudUi.menuLabel}
           </PixelButton>

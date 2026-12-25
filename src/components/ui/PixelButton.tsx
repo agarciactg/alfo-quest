@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
-import { NEW_TAB_NOTE, isExternal, linkProps } from "@/lib/links";
+import { useContent } from "@/context/ContentContext";
+import { isExternal, linkProps } from "@/lib/links";
 
 // Botón pixel: Press Start 2P, borde negro, sombra dura; en :active se mueve 3 px
 // y pierde la sombra (.pixel-btn en globals.css). Alto mínimo táctil de 44 px.
@@ -71,6 +72,7 @@ export type PixelButtonProps = AsButton | AsLink;
 export function PixelButton(props: PixelButtonProps) {
   const { tone = "gold", size = "sm", shadow = "sm", bg, fg, className = "", style, children, ...rest } = props;
   const t = TONES[tone];
+  const { common } = useContent();
   const cls = `pixel-btn inline-flex min-h-11 items-center justify-center gap-2 leading-[1.5] ${SIZES[size]} ${className}`;
   const css = {
     background: bg ?? t.bg,
@@ -87,7 +89,7 @@ export function PixelButton(props: PixelButtonProps) {
     return (
       <a {...linkProps(rest.href)} {...anchorProps} className={cls} style={css}>
         {children}
-        {external && <span className="sr-only">{NEW_TAB_NOTE}</span>}
+        {external && <span className="sr-only">{common.newTabNote}</span>}
       </a>
     );
   }

@@ -5,8 +5,8 @@ import { PixelPanel } from "@/components/ui/PixelPanel";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
-import { DEFAULT_SKILL_ID, skills } from "@/data/skills";
-import { knowledgeWorld as kw, worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
+import { DEFAULT_SKILL_ID } from "@/data/skills";
 import { starField } from "@/lib/scenery";
 import { skillSprite } from "@/lib/sprites";
 
@@ -17,11 +17,12 @@ import { skillSprite } from "@/lib/sprites";
 // - "NEW" en los objetos sin examinar y contador; el cofre tiembla.
 // - El título → KNOWLEDGE UNLOCKED.
 
-const world = worlds[2];
 const STARS = starField(202, 26, 75);
-const EXAMINABLE = skills.filter((s) => s.kind !== "chest").length;
 
 export function World02Knowledge() {
+  const { worlds, knowledgeWorld: kw, skills } = useContent();
+  const world = worlds[2];
+  const EXAMINABLE = skills.filter((s) => s.kind !== "chest").length;
   const g = useGame();
   const [selId, setSelId] = useState(DEFAULT_SKILL_ID);
   const [seen, setSeen] = useState<readonly string[]>([]);

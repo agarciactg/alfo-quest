@@ -7,18 +7,19 @@ import { PixelPanel } from "@/components/ui/PixelPanel";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
-import { challengerWorld, worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
 import { confetti } from "@/lib/scenery";
 import type { SpriteScale } from "@/lib/sprites";
 
 // NIVEL 04 · THE CHALLENGER — Torre del Reloj, muralla y meta (referencia:
 // sección #nivel-04). Cruzar la meta → confeti + celebración + FINISH LINE.
 
-const world = worlds[4];
 const CLOUDS: SpriteScale[] = [4, 3, 4];
 const CONFETTI = confetti(404, 40);
 
 export function World04Challenger() {
+  const { worlds, challengerWorld } = useContent();
+  const world = worlds[4];
   const g = useGame();
   const [finished, setFinished] = useState(false);
 

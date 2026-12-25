@@ -11,13 +11,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import {
-  ACHIEVEMENT_TOTAL,
-  achievementToastTitle,
-  getAchievement,
-  secret as secretDef,
-  type AchievementId,
-} from "@/data/achievements";
+import { useContent } from "@/context/ContentContext";
+import { ACHIEVEMENT_TOTAL, type AchievementId } from "@/data/achievements";
 import { useSound, type SfxName } from "@/hooks/useSound";
 import { saveStore, type SaveData } from "@/lib/saveStore";
 
@@ -65,6 +60,7 @@ export interface GameState {
 const GameContext = createContext<GameState | null>(null);
 
 export function GameProvider({ children }: { children: ReactNode }) {
+  const { achievements, achievementToastTitle, secret: secretDef } = useContent();
   const save = useSyncExternalStore(saveStore.subscribe, saveStore.getSnapshot, saveStore.getServerSnapshot);
 
   const [world, setWorld] = useState(0);
@@ -110,10 +106,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
     (id: AchievementId) => {
       if (saveStore.getSnapshot().badges[id]) return;
       saveStore.update((prev) => ({ ...prev, badges: { ...prev.badges, [id]: true } }));
-      showToast({ title: achievementToastTitle, name: getAchievement(id)?.name ?? id });
+      showToast({ title: achievementToastTitle, name: achievements.find((a) => a.id === id)?.name ?? id });
       sfx("unlock");
     },
-    [sfx, showToast],
+    [sfx, showToast, achievements, achievementToastTitle],
   );
 
   const findSecret = useCallback(() => {
@@ -121,7 +117,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     saveStore.update((prev) => ({ ...prev, secret: true }));
     showToast({ title: secretDef.toastTitle, name: secretDef.toastName });
     sfx("coin");
-  }, [sfx, showToast]);
+  }, [sfx, showToast, secretDef]);
 
   const toggleSound = useCallback(() => {
     const on = !sound;

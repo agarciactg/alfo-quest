@@ -6,7 +6,7 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
 import { WorldHeader } from "@/components/ui/WorldHeader";
 import { useGame } from "@/context/GameContext";
-import { waterWorld, worlds } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
 import { canUseGameKey } from "@/lib/keyboard";
 import { DEFAULT_SPRITE_FPS, type SpriteScale } from "@/lib/sprites";
 import { BUBBLES } from "@/lib/waterScenery";
@@ -21,8 +21,6 @@ import { BUBBLES } from "@/lib/waterScenery";
 // Delfines de fondo en ambos sentidos y uno que salta sobre la superficie.
 // La posición se escribe por ref en un bucle rAF; con movimiento reducido no nada solo.
 
-const world = worlds[5];
-const sw = waterWorld.swim;
 
 /** Peces de fondo: [top, escala, duración, retraso] de la referencia. */
 const FISH: { top: string; scale: SpriteScale; dur: number; delay: number }[] = [
@@ -70,6 +68,9 @@ interface BlownBubble {
 }
 
 export function World05Water() {
+  const { worlds, waterWorld } = useContent();
+  const world = worlds[5];
+  const sw = waterWorld.swim;
   const g = useGame();
   const [turbo, setTurbo] = useState(false);
   const [caught, setCaught] = useState(0);

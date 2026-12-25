@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useGame } from "@/context/GameContext";
-import { backToTopUi } from "@/data/ui";
+import { useContent } from "@/context/ContentContext";
 
 // Botón lateral fijo para volver a la pantalla de inicio. Aparece al dejar atrás
 // el mundo 00. El desplazamiento suave lo pone el CSS (scroll-behavior), que ya
@@ -20,6 +20,7 @@ const subscribe = (cb: () => void) => {
 const pastStart = () => window.scrollY > window.innerHeight * 0.8;
 
 export function BackToTop() {
+  const { backToTopUi } = useContent();
   const g = useGame();
   const visible = useSyncExternalStore(subscribe, pastStart, () => false);
 

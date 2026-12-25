@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Mous
 import { AnimatedSprite } from "@/components/ui/AnimatedSprite";
 import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
-import { startWorld as sw } from "@/data/worlds";
+import { useContent } from "@/context/ContentContext";
+import { startWorld as base } from "@/data/worlds";
 import { canUseGameKey } from "@/lib/keyboard";
 
 // Campo de juego de la pantalla de inicio (mundo 00).
@@ -21,7 +22,9 @@ const FIELD_H = 300;
 const HERO_W = 96; // dev ×6
 const HERO_H = 144;
 const BLOCK = 48;
-const ROW_W = BLOCK * sw.blocks.length;
+/** Bloques (estructura, igual en todos los idiomas). */
+const BLOCKS = base.blocks;
+const ROW_W = BLOCK * BLOCKS.length;
 /** Altura del salto en la que la cabeza toca la base de los bloques. */
 const HIT_Y = FIELD_H - HERO_H - BLOCK;
 const GRAVITY = 2400; // px/s²
@@ -42,6 +45,7 @@ interface StartPlayfieldProps {
 }
 
 export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
+  const { startWorld: sw } = useContent();
   const g = useGame();
   const fieldRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -64,7 +68,7 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
 
   const hitBlock = useCallback(
     (i: number) => {
-      const kind = sw.blocks[i];
+      const kind = BLOCKS[i];
       const bump = (bumpsRef.current[i] ?? 0) + 1;
       bumpsRef.current = { ...bumpsRef.current, [i]: bump };
       setBumps(bumpsRef.current);
@@ -103,8 +107,8 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
     /** Bloque sólido justo encima del centro del héroe (`cx`, relativo al centro). */
     const blockAbove = (cx: number) => {
       const i = Math.floor((cx + ROW_W / 2) / BLOCK);
-      if (i < 0 || i >= sw.blocks.length) return null;
-      if (sw.blocks[i] === "stone" && spentRef.current.includes(i)) return null; // piedra rota: hueco
+      if (i < 0 || i >= BLOCKS.length) return null;
+      if (BLOCKS[i] === "stone" && spentRef.current.includes(i)) return null; // piedra rota: hueco
       return i;
     };
 
@@ -230,7 +234,7 @@ export function StartPlayfield({ onCoins }: StartPlayfieldProps) {
     <div ref={fieldRef} className="pointer-events-none absolute inset-x-6 bottom-[112px] z-10 h-[300px] xl:right-[2%] xl:left-[56%]">
       {/* Fila de bloques, centrada */}
       <div className="absolute top-0 left-1/2 flex -translate-x-1/2">
-        {sw.blocks.map((kind, i) => {
+        {BLOCKS.map((kind, i) => {
           const bumpKey = bumps[i] ?? 0;
           const isSpent = spent.includes(i);
           const broken = kind === "stone" && isSpent;

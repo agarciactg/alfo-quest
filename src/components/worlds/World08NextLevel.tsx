@@ -3,20 +3,20 @@
 import { PixelButton } from "@/components/ui/PixelButton";
 import { Sprite } from "@/components/ui/Sprite";
 import { useGame } from "@/context/GameContext";
-import { profile } from "@/data/profile";
-import { nextLevelWorld as nl, worlds } from "@/data/worlds";
-import { NEW_TAB_NOTE, isExternal, linkProps } from "@/lib/links";
+import { useContent } from "@/context/ContentContext";
+import { isExternal, linkProps } from "@/lib/links";
 import { DAWN_MOUNTAINS, DAWN_STARS } from "@/lib/nextLevelScenery";
 import { ContactForm } from "./ContactForm";
 
 // NIVEL 08 · THE NEXT LEVEL — amanecer en la montaña (referencia: sección #nivel-08).
 // Aceptar el siguiente nivel → NEXT LEVEL; contacto, CV, formulario, frase y créditos.
 
-const world = worlds[8];
-const { github, linkedin, email } = profile.contact;
-const LINKS = [github, linkedin, email];
 
 export function World08NextLevel() {
+  const { worlds, profile, nextLevelWorld: nl, common } = useContent();
+  const world = worlds[8];
+  const { github, linkedin, email } = profile.contact;
+  const LINKS = [github, linkedin, email];
   const g = useGame();
   const accepted = g.hasBadge("next");
 
@@ -97,7 +97,7 @@ export function World08NextLevel() {
             >
               <span className="font-pixel text-[10px] text-sky">{l.label}</span>
               {l.display}
-              {isExternal(l.href) && <span className="sr-only">{NEW_TAB_NOTE}</span>}
+              {isExternal(l.href) && <span className="sr-only">{common.newTabNote}</span>}
             </a>
           ))}
           <PixelButton href={profile.cv.href} download={profile.cv.fileName} tone="gold" size="md" shadow="lg" className="mt-1.5 p-4">
