@@ -9,7 +9,7 @@ import { FONT_VARS } from "./fonts";
 import "./globals.css";
 
 // Carcasa común de las páginas de cada idioma: <html lang>, fuentes, metadatos
-// y proveedores. La usan app/(es)/layout.tsx (/) y app/[lang]/layout.tsx (/en, /pt).
+// y proveedores. La usan app/(es)/layout.tsx (/), app/en/layout.tsx y app/pt/layout.tsx.
 
 export function buildMetadata(locale: Locale): Metadata {
   const { profile, seo } = getContent(locale);
