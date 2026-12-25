@@ -35,7 +35,8 @@
   .skills dt { margin-top: 5px; font-weight: 700; color: #0e1530; font-size: 9pt; }
   .skills dd { margin: 1px 0 0; font-size: 9pt; }
   dl { margin: 0; }
-  .page2 { break-before: page; }
+  .page2 { margin-top: 4px; }
+  .page2 h2 { break-after: avoid; }
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
   .projects .item { margin-bottom: 14px; }
   aside h2 { margin-top: 12px; }
@@ -65,6 +66,19 @@
   <div class="grid">
     <main>
       <h2>Experiencia laboral</h2>
+
+      <div class="item">
+        <div class="item-head"><span class="org">AuditBrain</span><span class="meta">jun 2026 – actualidad · Remoto (Bogotá, Colombia)</span></div>
+        <div class="pos">Desarrollador Full Stack <span class="sub" style="font-weight:400">· jornada completa</span></div>
+        <ul>
+          <li><b>APIs y backend:</b> APIs RESTful con Python, Django y Django REST Framework, priorizando escalabilidad, mantenibilidad y seguridad; tareas asíncronas y procesamiento en segundo plano con Celery y Redis.</li>
+          <li><b>Frontend moderno:</b> interfaces web con React, Next.js, TypeScript y Tailwind CSS.</li>
+          <li><b>Datos y rendimiento:</b> modelado de bases de datos relacionales en PostgreSQL, optimizando consultas y el rendimiento de la plataforma.</li>
+          <li><b>IA aplicada:</b> integración de servicios de terceros y soluciones basadas en LLMs para automatizar procesos y mejorar la eficiencia operativa.</li>
+          <li><b>DevOps:</b> contenerización con Docker y Docker Compose en desarrollo, pruebas y producción; mejora de despliegues e integración continua (CI/CD).</li>
+          <li><b>Calidad y colaboración:</b> trabajo con producto, QA y diseño; revisiones de código, buenas prácticas con Git y metodologías ágiles; diagnóstico y resolución de incidencias en producción.</li>
+        </ul>
+      </div>
 
       <div class="item">
         <div class="item-head"><span class="org">IMGINESAPPS</span><span class="meta">jun 2025 – mar 2026 · Remoto, Colombia</span></div>
@@ -103,7 +117,7 @@
       <h2>Habilidades</h2>
       <dl class="skills">
         <dt>Backend</dt>
-        <dd>Python · FastAPI · Django · Django REST Framework · GraphQL · Node.js · Microservicios</dd>
+        <dd>Python · FastAPI · Django · Django REST Framework · GraphQL · Node.js · Celery · Redis · Microservicios</dd>
         <dt>Frontend</dt>
         <dd>React · Next.js · TypeScript · JavaScript (ES6) · HTML5 · CSS · Tailwind CSS · Bootstrap · Ant Design</dd>
         <dt>IA generativa</dt>
@@ -111,7 +125,7 @@
         <dt>Bases de datos</dt>
         <dd>PostgreSQL · MySQL · SQLite · MongoDB</dd>
         <dt>DevOps</dt>
-        <dd>Docker · Docker Compose · Azure · CI/CD · Git (GitHub, GitLab) · Bitbucket</dd>
+        <dd>Docker · Docker Compose · Linux · Azure · CI/CD · Git (GitHub, GitLab) · Bitbucket</dd>
         <dt>Testing y QA</dt>
         <dd>Unit testing · Mock · Web scraping</dd>
         <dt>Metodología</dt>
@@ -132,8 +146,10 @@
         <p class="sub">Trabajo de grado: plataforma web para la gestión de colaboradores en una empresa.</p>
       </div>
 
-      <h2>Idiomas</h2>
-      <p style="margin:0"><b>Español:</b> nativo<br><b>Inglés:</b> B2 (MCER) · Open English</p>
+      <div style="break-inside: avoid">
+        <h2>Idiomas</h2>
+        <p style="margin:0"><b>Español:</b> nativo<br><b>Inglés:</b> B2 (MCER) · Open English</p>
+      </div>
 
     </aside>
   </div>
