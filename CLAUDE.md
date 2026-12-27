@@ -43,7 +43,7 @@ Portafolio personal de **Andrés Alfonso García Álvarez** (Ingeniero Informát
 - Animaciones de sprites y ambiente (nubes, olas, burbujas, parpadeos): **CSS**, como en la referencia.
 - Estado global (logros, sonido, volumen): **React Context** + `localStorage` para recordar los logros. Sin Redux ni Zustand.
 - Sonido: **Web Audio API** en un hook `useSound` (port directo de `tone()`, `sfx()` y `startMusic()` de la referencia).
-- **Exportación estática**: `next.config.ts` con `output: 'export'`, `images: { unoptimized: true }` y `trailingSlash: true` (rutas `/en/`, `/pt/`). Despliegue en **GitHub Pages** (https://agarciactg.github.io) con `.github/workflows/deploy.yml` en cada push a `main`; el flujo define `NEXT_PUBLIC_SITE_URL`.
+- **Exportación estática**: `next.config.ts` con `output: 'export'`, `images: { unoptimized: true }` y `trailingSlash: true` (rutas `/en/`, `/pt/`). Despliegue en **Vercel** conectado al repo (cada push a `main` publica). La URL del sitio sale de `VERCEL_PROJECT_PRODUCTION_URL` (o `NEXT_PUBLIC_SITE_URL` si se define).
 - Fuentes con `next/font/google`: **Press Start 2P** (HUD, etiquetas, botones), **Pixelify Sans** (títulos de mundo), **Space Grotesk** (texto de lectura).
 - Componentes de GSAP siempre en archivos `"use client"`. Nada de `window` en el render del servidor.
 
