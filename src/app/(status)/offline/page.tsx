@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  * servirse en cualquier ruta). Si el juego de su idioma (o el español) está en
  * caché, muestra el enlace para jugar sin conexión.
  */
-const OFFLINE_SCRIPT = `(function(){var from=location.pathname==="/offline"?null:location.href;function retry(){if(from)location.replace(from);else location.reload()}document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest("[data-action=retry]"))retry()});window.addEventListener("online",retry);if(!window.caches)return;var l=document.documentElement.getAttribute("data-l")||"es",homes=l==="es"?["/"]:["/"+l,"/"];(function next(i){if(i>=homes.length)return;caches.match(homes[i]).then(function(r){if(!r)return next(i+1);document.querySelectorAll("[data-resume]").forEach(function(el){if(el.tagName==="A")el.setAttribute("href",homes[i]);el.hidden=false})})})(0)})();`;
+const OFFLINE_SCRIPT = `(function(){var from=/^\\/offline\\/?$/.test(location.pathname)?null:location.href;function retry(){if(from)location.replace(from);else location.reload()}document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest("[data-action=retry]"))retry()});window.addEventListener("online",retry);if(!window.caches)return;var l=document.documentElement.getAttribute("data-l")||"es",homes=l==="es"?["/"]:["/"+l+"/","/"];(function next(i){if(i>=homes.length)return;caches.match(homes[i]).then(function(r){if(!r)return next(i+1);document.querySelectorAll("[data-resume]").forEach(function(el){if(el.tagName==="A")el.setAttribute("href",homes[i]);el.hidden=false})})})(0)})();`;
 
 export default function OfflinePage() {
   return (

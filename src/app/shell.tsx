@@ -58,7 +58,7 @@ export const viewport: Viewport = {
  * En la raíz (/), si el visitante eligió antes inglés o portugués en el selector,
  * lo lleva a su idioma antes de pintar (conserva el #mundo).
  */
-const REMEMBERED_LOCALE_SCRIPT = `try{var l=localStorage.getItem(${JSON.stringify(LOCALE_STORAGE_KEY)});if(${JSON.stringify(PREFIXED_LOCALES)}.indexOf(l)>-1)location.replace("/"+l+location.hash)}catch(e){}`;
+const REMEMBERED_LOCALE_SCRIPT = `try{var l=localStorage.getItem(${JSON.stringify(LOCALE_STORAGE_KEY)});if(${JSON.stringify(PREFIXED_LOCALES)}.indexOf(l)>-1)location.replace("/"+l+"/"+location.hash)}catch(e){}`;
 
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (

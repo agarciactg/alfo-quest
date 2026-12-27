@@ -20,7 +20,7 @@ function files(dir: string): string[] {
 
 export function GET() {
   const assets = PRECACHE_DIRS.flatMap((d) => files(path.join(PUBLIC, d))).map((f) => "/" + path.relative(PUBLIC, f).split(path.sep).join("/"));
-  const pages = [...LOCALES.map(localePath), "/offline"];
+  const pages = [...LOCALES.map(localePath), "/offline/"];
   const source = serviceWorkerSource({ version: Date.now().toString(36), pages, assets });
   return new Response(source, {
     headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" },

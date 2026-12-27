@@ -66,8 +66,8 @@ export const seo = {
     "Portafolio de Andrés García, Ingeniero Informático de Cartagena. Un videojuego retro pixel art con sus proyectos full stack, su stack, sus logros y su contacto.",
   locale: "es_CO",
   /**
-   * URL pública del sitio para las URLs absolutas de Open Graph.
-   * [POR COMPLETAR: dominio final en Vercel] → definir NEXT_PUBLIC_SITE_URL.
+   * URL pública del sitio (Open Graph, canonical y hreflang). La define el
+   * flujo de GitHub Actions (.github/workflows/deploy.yml): https://agarciactg.github.io
    */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? null,
 };

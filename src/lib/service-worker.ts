@@ -19,7 +19,7 @@ export function serviceWorkerSource({ version, pages, assets }: SwOptions): stri
 const CACHE = "aq-${version}";
 const PAGES = ${JSON.stringify(pages)};
 const ASSETS = ${JSON.stringify(assets)};
-const OFFLINE = "/offline";
+const OFFLINE = "/offline/";
 
 const nextAssets = (text) => text.match(/\\/_next\\/static\\/[^"'()\\s\\\\]+/g) || [];
 
@@ -52,7 +52,8 @@ self.addEventListener("activate", (e) => {
   })());
 });
 
-const pageKey = (url) => (url.pathname.length > 1 ? url.pathname.replace(/\\/$/, "").replace(/\\.html$/, "") : "/");
+// Clave de página con barra final (/en, /en/ y /en/index.html → /en/).
+const pageKey = (url) => { const p = url.pathname.replace(/index\\.html$/, "").replace(/\\.html$/, ""); return p.endsWith("/") ? p : p + "/"; };
 
 async function page(req) {
   const url = new URL(req.url);

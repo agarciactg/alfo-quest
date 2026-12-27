@@ -24,8 +24,8 @@ export const LOCALE_LABEL: Record<Locale, { short: string; name: string }> = {
   pt: { short: "PT", name: "Português" },
 };
 
-/** Ruta de la página de un idioma. */
-export const localePath = (l: Locale) => (l === DEFAULT_LOCALE ? "/" : `/${l}`);
+/** Ruta de la página de un idioma (con barra final: el sitio usa trailingSlash). */
+export const localePath = (l: Locale) => (l === DEFAULT_LOCALE ? "/" : `/${l}/`);
 
 /** Clave de localStorage con el idioma elegido a mano en el selector. */
 export const LOCALE_STORAGE_KEY = "aq-lang";
